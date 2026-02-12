@@ -21,7 +21,7 @@ text: "Diseño y producción para stands, congresos y eventos internacionales.",
 
 
 return (
-<section className="px-4 md:px-10 pb-16 md:pb-24 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+<section className="mt-12 px-4 md:px-10 pb-16 md:pb-24 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
 {news.map((item, i) => (
 <div
 key={i}
