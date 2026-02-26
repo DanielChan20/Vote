@@ -15,20 +15,20 @@ setVotaciones(data);
 const [votaciones, setVotaciones] = useState([
   {
     id: 1,
-    titulo: "Mejor Proyecto 2026",
-    descripcion: "Vota por el mejor proyecto del año",
+    titulo: "Best BL Series of the Year",
+    descripcion: "Vota por la mejor serie BL del año",
     imagen: "https://picsum.photos/1920/1080?1"
   },
   {
     id: 2,
-    titulo: "Mejor Profesor",
-    descripcion: "Reconoce a los mejores docentes",
+    titulo: "Best BL Actor of the Year",
+    descripcion: "Reconoce al mejor actor BL del año",
     imagen: "https://picsum.photos/1920/1080?2"
   },
   {
     id: 3,
-    titulo: "Mejor Evento",
-    descripcion: "Elige el mejor evento realizado",
+    titulo: "Best BL Couple of the Year",
+    descripcion: "Elige a la Mejor Pareja del Año",
     imagen: "https://picsum.photos/1920/1080?3"
   }
 ]);
