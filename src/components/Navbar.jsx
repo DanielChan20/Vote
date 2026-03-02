@@ -17,7 +17,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="bg-[#24124d] text-white px-4 md:px-10 py-4 md:py-5 flex justify-between items-center relative z-50">
+    <nav className="bg-[#0E224A] text-white px-4 md:px-10 py-4 md:py-5 flex justify-between items-center relative z-50">
 
       {/* Logo */}
   <Link to="/" className="font-bold text-xl tracking-wide">Star Thai Studio</Link>
