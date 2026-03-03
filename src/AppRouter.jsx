@@ -5,6 +5,7 @@ import Events from './pages/Events';
 import About from './pages/About';
 import Votes from './pages/Votes';
 import Contact from './pages/Contact';
+import VotePage from './components/VotePage';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 export default function AppRouter() {
@@ -17,6 +18,7 @@ export default function AppRouter() {
         <Route path="/about" element={<Layout><About /></Layout>} />
         <Route path="/contact" element={<Layout><Contact /></Layout>} />
         <Route path="/votes" element={<Layout><Votes /></Layout>} />
+        <Route path="/votar/:id" element={<VotePage />} />
       </Routes>
     </BrowserRouter>
   );

@@ -1,4 +1,9 @@
 import { useState, useEffect } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
+import votacionesData from "../data/votaciones";
+import { Link } from "react-router-dom";
+
 
 export default function ShowVote() {
 
@@ -12,32 +17,20 @@ const data = await response.json();
 setVotaciones(data);
 */
  
-const [votaciones, setVotaciones] = useState([
-  {
-    id: 1,
-    titulo: "Best BL Series of the Year",
-    descripcion: "Vota por la mejor serie BL del año",
-    imagen: "https://picsum.photos/1920/1080?1"
-  },
-  {
-    id: 2,
-    titulo: "Best BL Actor of the Year",
-    descripcion: "Reconoce al mejor actor BL del año",
-    imagen: "https://picsum.photos/1920/1080?2"
-  },
-  {
-    id: 3,
-    titulo: "Best BL Couple of the Year",
-    descripcion: "Elige a la Mejor Pareja del Año",
-    imagen: "https://picsum.photos/1920/1080?3"
-  }
-]);
+const [votaciones, setVotaciones] = useState(
+  votacionesData.map(v => ({
+    id: v.id,
+    titulo: v.title,
+    descripcion: v.description,
+    imagen: v.imagenFondo
+  }))
+);
 
 const [indexActivo, setIndexActivo] = useState(0);
 
 /*
 // TODO BACKEND:
-Activar cuando tengas backend
+Activar cuando haya backend
 
 useEffect(() => {
   fetch("/api/votaciones")
@@ -74,8 +67,9 @@ return (
     </p>
   </div>
 
+
   {/* Lista Hover */}
-  <div className="mt-16 space-y-4">
+  <div className="mt-16 space-y-7">
     {votaciones.map((item, i) => (
       <div
         key={item.id}
@@ -88,6 +82,27 @@ return (
       </div>
     ))}
   </div>
+  {/* Barra full width (rompe padding) */}
+<div className="mt-20 relative w-screen left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-[#C6A75E] py-3 overflow-hidden my-6">
+  <div className="max-w-screen-xl mx-auto px-6 md:px-20">
+    <div className="marquee">
+      <span className="text-white font-semibold text-lg md:text-xl">
+        VOTACIÓN ABIERTA   •   ¡PARTICIPA AHORA!  •  VOTACIÓN ABIERTA  •   ¡PARTICIPA AHORA!  •   VOTACIÓN ABIERTA   •   ¡PARTICIPA AHORA!  •   VOTACIÓN ABIERTA  •   ¡PARTICIPA AHORA!  •   VOTACIÓN ABIERTA  •   ¡PARTICIPA AHORA!  •   VOTACIÓN ABIERTA    •   ¡PARTICIPA AHORA!  • 
+      </span>
+    </div>
+  </div>
+</div>
+
+  {/* Botón VOTAR AHORA */}
+<div className="mt-5 flex justify-center">
+<Link
+  to="/votes"
+  className="mt-8 bg-purple-500 hover:bg-purple-600 rounded-xl px-8 py-3 flex gap-3 items-center mx-auto transition text-white no-underline"
+>
+  ¡VOTAR AHORA!
+  <FontAwesomeIcon icon={faArrowRight} />
+</Link>
+</div>
 
 </div>
 </section>
