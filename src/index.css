@@ -69,3 +69,14 @@ h1, h2, h3, h4, h5, h6 {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+
+button.cursor-not-allowed,
+button[cursor-not-allowed],
+.btn-no-permitido {
+  cursor: not-allowed !important;
+}
+
+/* Clase específica para el cursor de prohibido */
+.cursor-no-permitido {
+  cursor: not-allowed !important;
+}
