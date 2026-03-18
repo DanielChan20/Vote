@@ -2,8 +2,13 @@ import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHouse } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
+import { useLanguage } from "../contexts/LanguageContext";
+import translations from "../translations";
 
 export default function WhatWeDo() {
+  const { language } = useLanguage();
+  const t = translations[language].whatWeDo;
+
   const sections = [
     {
       title: "Producción de eventos",
@@ -12,9 +17,9 @@ export default function WhatWeDo() {
         "Coordinamos proveedores, tiempos y logística para garantizar resultados impecables."
       ],
       images: [
-        "https://picsum.photos/400/500?1",
-        "https://picsum.photos/400/500?2",
-        "https://picsum.photos/400/500?3"
+        "https://picsum.photos/400/500?thai1",
+        "https://picsum.photos/400/500?thai2",
+        "https://picsum.photos/400/500?thai3"
       ]
     },
     {
@@ -24,9 +29,9 @@ export default function WhatWeDo() {
         "Creamos soluciones innovadoras alineadas con los objetivos de cada marca."
       ],
       images: [
-        "https://picsum.photos/400/500?4",
-        "https://picsum.photos/400/500?5",
-        "https://picsum.photos/400/500?6"
+        "https://picsum.photos/400/500?thai4",
+        "https://picsum.photos/400/500?thai5",
+        "https://picsum.photos/400/500?thai6"
       ]
     },
     {
@@ -36,33 +41,32 @@ export default function WhatWeDo() {
         "Optimizamos el espacio para maximizar visibilidad e interacción."
       ],
       images: [
-        "https://picsum.photos/400/500?7",
-        "https://picsum.photos/400/500?8",
-        "https://picsum.photos/400/500?9"
+        "https://picsum.photos/400/500?thai7",
+        "https://picsum.photos/400/500?thai8",
+        "https://picsum.photos/400/500?thai9"
       ]
     }
   ];
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const active = sections[activeIndex] || sections[0]; // Protección contra undefined
+  const active = sections[activeIndex] || sections[0];
 
   return (
-    <section className="w-full bg-gray-50 py-16 md:py-24 min-h-screen">
-      {/* Contenedor centrado con padding responsive */}
+    <section className="w-full min-h-screen bg-dark py-16 md:py-24">
       <div className="w-full px-4 md:px-10 lg:px-20">
-
-        {/* Breadcrumb */}
-        <div className="flex flex-wrap items-center gap-2 text-sm text-gray-500 mb-10">
-          <FontAwesomeIcon icon={faHouse} className="text-purple-500" />
-          <Link to="/" className="hover:text-purple-500">Home</Link>
+        <div className="flex flex-wrap items-center gap-2 text-sm text-gray-300 mb-10">
+          <FontAwesomeIcon icon={faHouse} className="text-gold" />
+          <Link to="/" className="hover:text-gold transition">Home</Link>
           <span>/</span>
-          <span className="text-gray-800 font-medium">Lo que hacemos</span>
+          <span className="text-white font-medium">{t.breadcrumb}</span>
         </div>
 
-        {/* Carrusel / Sección principal */}
-        <div className="bg-white rounded-2xl shadow-xl p-6 md:p-10">
-
-          {/* Navegación de secciones */}
+        <div
+          className="rounded-2xl shadow-xl p-6 md:p-10"
+          style={{
+            background: "radial-gradient(circle at center, #8A6A2F, #0A0A0A 90%)",
+          }}
+        >
           <div className="flex flex-wrap gap-4 md:gap-6 mb-10 text-sm">
             {sections.map((item, i) => (
               <div
@@ -70,8 +74,8 @@ export default function WhatWeDo() {
                 onMouseEnter={() => setActiveIndex(i)}
                 className={`cursor-pointer transition ${
                   i === activeIndex
-                    ? "text-purple-500 font-medium"
-                    : "text-gray-400 hover:text-gray-600"
+                    ? "text-gold font-medium"
+                    : "text-gray-400 hover:text-gray-200"
                 }`}
               >
                 {item.title}
@@ -79,10 +83,7 @@ export default function WhatWeDo() {
             ))}
           </div>
 
-          {/* Contenido responsive */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-start">
-
-            {/* Imágenes responsivas */}
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
               {active?.images?.map((img, i) => (
                 <img
@@ -94,16 +95,16 @@ export default function WhatWeDo() {
               ))}
             </div>
 
-            {/* Texto */}
             <div>
-              <h2 className="text-xl md:text-2xl font-semibold mb-6">{active?.title}</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 text-sm md:text-base text-gray-600">
+              <h2 className="text-xl md:text-2xl font-semibold text-uppercase-cinzel text-white mb-6">
+                {active?.title}
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 text-sm md:text-base text-gray-200">
                 {active?.text?.map((paragraph, i) => (
                   <p key={i}>{paragraph}</p>
                 ))}
               </div>
             </div>
-
           </div>
         </div>
       </div>

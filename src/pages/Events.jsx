@@ -2,76 +2,114 @@ import React, { useState, useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHouse, faChevronLeft, faChevronRight } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
+import eventos from "../data/eventos";
+import { useLanguage } from "../contexts/LanguageContext";
+import translations from "../translations";
 
 function EventCard({ event }) {
+  const { language } = useLanguage();
+  const t = translations[language].events;
+
+  const title = language === 'es' ? event.title_es : event.title_en;
+  const description = language === 'es' ? event.description_es : event.description_en;
+
+  const imagen = event.image || `https://source.unsplash.com/featured/400x300/?thailand,culture,${event.id}`;
+
   return (
-    <div className="bg-white rounded-xl shadow-md p-4 hover:shadow-lg transition cursor-pointer">
-      <h3 className="font-semibold text-lg">{event.title}</h3>
-      <p className="text-gray-500 text-sm mt-1">{event.date}</p>
-      <p className="text-gray-700 mt-2 text-sm">{event.description}</p>
+    <div
+      className="rounded-xl shadow-md overflow-hidden hover:shadow-lg transition cursor-pointer flex flex-col"
+      style={{
+        background: "radial-gradient(circle at center, #8A6A2F, #0A0A0A 90%)",
+      }}
+    >
+      <div className="w-full h-48 overflow-hidden">
+        <img
+          src={imagen}
+          alt={`Evento Thai: ${title}`}
+          className="w-full h-full object-cover"
+          onError={(e) => {
+            e.target.onerror = null;
+            e.target.src = `https://picsum.photos/400/300?random=${event.id}`;
+          }}
+        />
+      </div>
+      <div className="p-5 flex flex-col text-white">
+        <h3 className="font-bold text-xl mb-2">{title}</h3>
+        <p className="text-gold text-sm mb-2">{event.date}</p>
+        <p className="text-gray-200 text-sm mb-4 line-clamp-3">{description}</p>
+        
+      </div>
     </div>
   );
 }
 
 export default function Events() {
-  const [currentMonth, setCurrentMonth] = useState(new Date());
-  const [events, setEvents] = useState([]);
+  const { language } = useLanguage();
+  const t = translations[language].events;
+  const nav = translations[language].navbar;
 
-  const monthName = currentMonth.toLocaleString("default", { month: "long", year: "numeric" });
+  const [currentMonth, setCurrentMonth] = useState(new Date());
+  const [filteredEvents, setFilteredEvents] = useState([]);
+
+  const monthName = currentMonth.toLocaleString(language === 'es' ? 'es-ES' : 'en-US', { month: "long", year: "numeric" });
 
   const prevMonth = () => setCurrentMonth(prev => new Date(prev.getFullYear(), prev.getMonth() - 1, 1));
   const nextMonth = () => setCurrentMonth(prev => new Date(prev.getFullYear(), prev.getMonth() + 1, 1));
 
   useEffect(() => {
-    const fetchEvents = async () => {
-      const data = [
-        { id: 1, title: "Concierto de Música", date: "2026-02-15", description: "Evento de música en Bangkok" },
-        { id: 2, title: "Feria de Tecnología", date: "2026-02-20", description: "Exposición de gadgets y software" },
-        { id: 3, title: "Festival Gastronómico", date: "2026-02-28", description: "Comida tailandesa y degustaciones" },
-      ];
-      setEvents(data);
-    };
-    fetchEvents();
+    const year = currentMonth.getFullYear();
+    const month = currentMonth.getMonth() + 1;
+    const filtered = eventos.filter(event => {
+      const eventDate = new Date(event.date);
+      return eventDate.getFullYear() === year && eventDate.getMonth() + 1 === month;
+    });
+    setFilteredEvents(filtered);
   }, [currentMonth]);
 
   return (
-    // 💥 Aquí: w-screen y h-screen para ocupar TODO
-    <div className="w-screen h-screen bg-gray-50 flex flex-col">
-
-      {/* Contenido */}
+    <div className="w-screen min-h-screen bg-dark flex flex-col">
       <div className="flex-1 overflow-auto px-4 md:px-10 lg:px-16 py-8 md:py-12">
-
         {/* Breadcrumb */}
-        <div className="flex flex-wrap items-center gap-2 text-sm text-gray-500 mb-6">
-          <FontAwesomeIcon icon={faHouse} className="text-purple-500" />
-          <Link to="/" className="hover:text-purple-500">Home</Link>
+        <div className="flex flex-wrap items-center gap-2 text-sm text-gray-300 mb-6">
+          <FontAwesomeIcon icon={faHouse} className="text-gold" />
+          <Link to="/" className="hover:text-gold transition">{nav.home}</Link>
           <span>/</span>
-          <span className="text-gray-800 font-medium">Events</span>
+          <span className="text-white font-medium">{t.breadcrumb}</span>
+        </div>
+
+        {/* Texto introductorio temático */}
+        <div className="mb-12 text-center">
+          <h2 className="text-3xl md:text-4xl font-semibold text-uppercase-cinzel text-[#E3B24C]">
+            {t.title}
+          </h2>
+          <p className="mt-4 text-gray-300 max-w-2xl mx-auto">
+            {t.description}
+          </p>
         </div>
 
         {/* Selector de mes */}
         <div className="flex justify-between items-center mb-8 flex-wrap gap-4">
           <button
             onClick={prevMonth}
-            className="px-3 py-1 bg-purple-500 text-white rounded hover:bg-purple-600 transition"
+            className="px-3 py-1 bg-[#E3B24C] hover:bg-[#C99A3A] text-white rounded transition"
           >
             <FontAwesomeIcon icon={faChevronLeft} />
           </button>
-          <span className="font-semibold text-lg">{monthName}</span>
+          <span className="font-semibold text-lg text-white">{monthName}</span>
           <button
             onClick={nextMonth}
-            className="px-3 py-1 bg-purple-500 text-white rounded hover:bg-purple-600 transition"
+            className="px-3 py-1 bg-[#E3B24C] hover:bg-[#C99A3A] text-white rounded transition"
           >
             <FontAwesomeIcon icon={faChevronRight} />
           </button>
         </div>
 
         {/* Grid de eventos */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {events.length > 0 ? (
-            events.map(event => <EventCard key={event.id} event={event} />)
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredEvents.length > 0 ? (
+            filteredEvents.map(event => <EventCard key={event.id} event={event} />)
           ) : (
-            <p className="text-gray-500 col-span-full text-center">No hay eventos este mes.</p>
+            <p className="text-gray-400 col-span-full text-center">{t.no_events}</p>
           )}
         </div>
       </div>
