@@ -52,21 +52,23 @@ export default function WhatWeDo() {
   const active = sections[activeIndex] || sections[0];
 
   return (
-    <section className="w-full min-h-screen bg-dark py-16 md:py-24">
+    <section className="w-full bg-gray-50 py-16 md:py-24 min-h-screen">
       <div className="w-full px-4 md:px-10 lg:px-20">
-        <div className="flex flex-wrap items-center gap-2 text-sm text-gray-300 mb-10">
-          <FontAwesomeIcon icon={faHouse} className="text-gold" />
-          <Link to="/" className="hover:text-gold transition">Home</Link>
+
+        {/* Breadcrumb */}
+        <div className="flex flex-wrap items-center gap-2 text-sm text-gray-500 mb-10">
+          <FontAwesomeIcon icon={faHouse} className="text-[#0E224A]" />
+          <Link to="/" className="hover:text-[#0E224A] transition">
+            Home
+          </Link>
           <span>/</span>
-          <span className="text-white font-medium">{t.breadcrumb}</span>
+          <span className="text-gray-800 font-medium">{t.breadcrumb}</span>
         </div>
 
-        <div
-          className="rounded-2xl shadow-xl p-6 md:p-10"
-          style={{
-            background: "radial-gradient(circle at center, #8A6A2F, #0A0A0A 90%)",
-          }}
-        >
+        {/* Sección principal */}
+        <div className="bg-white rounded-2xl shadow-xl p-6 md:p-10">
+
+          {/* Navegación */}
           <div className="flex flex-wrap gap-4 md:gap-6 mb-10 text-sm">
             {sections.map((item, i) => (
               <div
@@ -74,8 +76,8 @@ export default function WhatWeDo() {
                 onMouseEnter={() => setActiveIndex(i)}
                 className={`cursor-pointer transition ${
                   i === activeIndex
-                    ? "text-gold font-medium"
-                    : "text-gray-400 hover:text-gray-200"
+                    ? "text-[#0E224A] font-medium"
+                    : "text-gray-400 hover:text-gray-600"
                 }`}
               >
                 {item.title}
@@ -83,7 +85,10 @@ export default function WhatWeDo() {
             ))}
           </div>
 
+          {/* Contenido */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-start">
+
+            {/* Imágenes */}
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
               {active?.images?.map((img, i) => (
                 <img
@@ -95,16 +100,19 @@ export default function WhatWeDo() {
               ))}
             </div>
 
+            {/* Texto */}
             <div>
-              <h2 className="text-xl md:text-2xl font-semibold text-uppercase-cinzel text-white mb-6">
+              <h2 className="text-xl md:text-2xl font-semibold mb-6 text-gray-900">
                 {active?.title}
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 text-sm md:text-base text-gray-200">
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 text-sm md:text-base text-gray-600">
                 {active?.text?.map((paragraph, i) => (
                   <p key={i}>{paragraph}</p>
                 ))}
               </div>
             </div>
+
           </div>
         </div>
       </div>
