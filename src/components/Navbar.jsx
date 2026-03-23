@@ -2,7 +2,9 @@ import React, { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faVoteYea, faBars, faX, faGlobe, faUser } from "@fortawesome/free-solid-svg-icons";
 import { Link, useNavigate } from "react-router-dom";
-import LoginModal from "./LoginModal"; // Asegúrate de que la ruta sea correcta
+import LoginModal from "./LoginModal";
+import { useLanguage } from "../contexts/LanguageContext";
+import translations from "../translations";
 
 export default function Navbar() {
   const { language, toggleLanguage } = useLanguage();
@@ -10,8 +12,7 @@ export default function Navbar() {
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
-  const [lang, setLang] = useState("ES");
-  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false); // Estado para el modal
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const navigate = useNavigate();
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
