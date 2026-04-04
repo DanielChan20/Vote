@@ -1,62 +1,182 @@
 const votaciones = [
   {
     id: 1,
-    title_es: "Proyectos Destacados",
-    title_en: "Featured Projects",
-    description_es: "Vota por el proyecto más innovador y mejor ejecutado del año.",
-    description_en: "Vote for the most innovative and best-executed project of the year.",
+    title_es: "MEJOR SERIE CON TEMÁTICA BL",
+    title_en: "BEST BL SERIES",
+    description_es: "Vota por la mejor serie BL del año.",
+    description_en: "Vote for the best BL series of the year.",
     imagenFondo: "https://picsum.photos/1920/1080?1",
     participants: [
-      { 
-        name_es: "LALISA MANOBAN", 
-        name_en: "LALISA MANOBAN",
-        image: "https://media.vogue.mx/photos/643c105c4400c8de1a9a4627/2:3/w_2560%2Cc_limit/lisa-blackpink-coachella-2023.jpg" 
-      },
-      { 
-        name_es: "Ten - WAYV", 
-        name_en: "Ten - WAYV",
-        image: "https://i.pinimg.com/1200x/1c/7b/ee/1c7beee351d0626919bf7e657dd45407.jpg" 
-      }
+      { name_es: "Participante 1", name_en: "Participant 1", image: "https://picsum.photos/400/400?1" },
+      { name_es: "Participante 2", name_en: "Participant 2", image: "https://picsum.photos/400/400?2" }
     ]
   },
   {
     id: 2,
-    title_es: "Invitados Especiales",
-    title_en: "Special Guests",
-    description_es: "Elige al invitado que más impacto tuvo en los eventos.",
-    description_en: "Choose the guest who had the most impact on the events.",
+    title_es: "MEJOR SERIE CON TEMÁTICA GL",
+    title_en: "BEST GL SERIES",
+    description_es: "Vota por la mejor serie GL del año.",
+    description_en: "Vote for the best GL series of the year.",
     imagenFondo: "https://picsum.photos/1920/1080?2",
     participants: [
-      { 
-        name_es: "Dahyun", 
-        name_en: "Dahyun",
-        image: "https://i.pinimg.com/736x/0e/56/99/0e569928874e18a2fe7594d0d04f8cef.jpg" 
-      },
-      { 
-        name_es: "Tzuyu", 
-        name_en: "Tzuyu",
-        image: "https://preview.redd.it/does-anyone-know-the-name-of-the-bra-tzuyu-wore-for-the-v0-wpluslk48cyf1.jpg?width=640&crop=smart&auto=webp&s=b633c9d6e3830338b5437eee6c8ead02311d905d" 
-      }
+      { name_es: "Participante 1", name_en: "Participant 1", image: "https://picsum.photos/400/400?3" },
+      { name_es: "Participante 2", name_en: "Participant 2", image: "https://picsum.photos/400/400?4" }
     ]
   },
   {
     id: 3,
-    title_es: "Evento Favorito",
-    title_en: "Favorite Event",
-    description_es: "Selecciona el evento que más disfrutaste durante la temporada.",
-    description_en: "Select the event you enjoyed most during the season.",
+    title_es: "MEJOR SERIE LAKORN",
+    title_en: "BEST LAKORN SERIES",
+    description_es: "Selecciona la mejor serie Lakorn.",
+    description_en: "Choose the best Lakorn series.",
     imagenFondo: "https://picsum.photos/1920/1080?3",
     participants: [
-      { 
-        name_es: "Evento 1", 
-        name_en: "Event 1",
-        image: "https://picsum.photos/400/400?random=5" 
-      },
-      { 
-        name_es: "Evento 2", 
-        name_en: "Event 2",
-        image: "https://picsum.photos/400/400?random=6" 
-      }
+      { name_es: "Participante 1", name_en: "Participant 1", image: "https://picsum.photos/400/400?5" },
+      { name_es: "Participante 2", name_en: "Participant 2", image: "https://picsum.photos/400/400?6" }
+    ]
+  },
+  {
+    id: 4,
+    title_es: "MEJOR PELÍCULA LGBTQ+",
+    title_en: "BEST LGBTQ+ MOVIE",
+    description_es: "Vota por la mejor película LGBTQ+.",
+    description_en: "Vote for the best LGBTQ+ movie.",
+    imagenFondo: "https://picsum.photos/1920/1080?4",
+    participants: [
+      { name_es: "Participante 1", name_en: "Participant 1", image: "https://picsum.photos/400/400?7" },
+      { name_es: "Participante 2", name_en: "Participant 2", image: "https://picsum.photos/400/400?8" }
+    ]
+  },
+  {
+    id: 5,
+    title_es: "MEJOR PELÍCULA TAILANDESA",
+    title_en: "BEST THAI MOVIE",
+    description_es: "Selecciona la mejor película tailandesa.",
+    description_en: "Choose the best Thai movie.",
+    imagenFondo: "https://picsum.photos/1920/1080?5",
+    participants: [
+      { name_es: "Participante 1", name_en: "Participant 1", image: "https://picsum.photos/400/400?9" },
+      { name_es: "Participante 2", name_en: "Participant 2", image: "https://picsum.photos/400/400?10" }
+    ]
+  },
+  {
+    id: 6,
+    title_es: "CANCIÓN THAI CON MAYOR IMPACTO EN LATAM",
+    title_en: "THAI SONG WITH MOST IMPACT IN LATAM",
+    description_es: "Vota por la canción más influyente.",
+    description_en: "Vote for the most impactful song.",
+    imagenFondo: "https://picsum.photos/1920/1080?6",
+    participants: [
+      { name_es: "Participante 1", name_en: "Participant 1", image: "https://picsum.photos/400/400?11" },
+      { name_es: "Participante 2", name_en: "Participant 2", image: "https://picsum.photos/400/400?12" }
+    ]
+  },
+  {
+    id: 7,
+    title_es: "CANTANTE THAI CON MAYOR IMPACTO EN LATAM",
+    title_en: "THAI SINGER WITH MOST IMPACT IN LATAM",
+    description_es: "Selecciona al cantante más influyente.",
+    description_en: "Choose the most impactful singer.",
+    imagenFondo: "https://picsum.photos/1920/1080?7",
+    participants: [
+      { name_es: "Participante 1", name_en: "Participant 1", image: "https://picsum.photos/400/400?13" },
+      { name_es: "Participante 2", name_en: "Participant 2", image: "https://picsum.photos/400/400?14" }
+    ]
+  },
+  {
+    id: 8,
+    title_es: "GRUPO THAI CON MAYOR IMPACTO EN LATAM",
+    title_en: "THAI GROUP WITH MOST IMPACT IN LATAM",
+    description_es: "Vota por el grupo más influyente.",
+    description_en: "Vote for the most impactful group.",
+    imagenFondo: "https://picsum.photos/1920/1080?8",
+    participants: [
+      { name_es: "Participante 1", name_en: "Participant 1", image: "https://picsum.photos/400/400?15" },
+      { name_es: "Participante 2", name_en: "Participant 2", image: "https://picsum.photos/400/400?16" }
+    ]
+  },
+  {
+    id: 9,
+    title_es: "ACTOR/ACTRIZ/GRUPO THAI CON MAYOR IMPACTO EN LATAM",
+    title_en: "THAI ACTOR/ACTRESS/GROUP WITH MOST IMPACT IN LATAM",
+    description_es: "Elige el talento con mayor impacto.",
+    description_en: "Choose the most impactful talent.",
+    imagenFondo: "https://picsum.photos/1920/1080?9",
+    participants: [
+      { name_es: "Participante 1", name_en: "Participant 1", image: "https://picsum.photos/400/400?17" },
+      { name_es: "Participante 2", name_en: "Participant 2", image: "https://picsum.photos/400/400?18" }
+    ]
+  },
+  {
+    id: 10,
+    title_es: "MEJOR PAREJA BL (FICCIÓN)",
+    title_en: "BEST BL COUPLE (FICTION)",
+    description_es: "Vota por la mejor pareja BL.",
+    description_en: "Vote for the best BL couple.",
+    imagenFondo: "https://picsum.photos/1920/1080?10",
+    participants: [
+      { name_es: "Participante 1", name_en: "Participant 1", image: "https://picsum.photos/400/400?19" },
+      { name_es: "Participante 2", name_en: "Participant 2", image: "https://picsum.photos/400/400?20" }
+    ]
+  },
+  {
+    id: 11,
+    title_es: "MEJOR PAREJA GL (FICCIÓN)",
+    title_en: "BEST GL COUPLE (FICTION)",
+    description_es: "Selecciona la mejor pareja GL.",
+    description_en: "Choose the best GL couple.",
+    imagenFondo: "https://picsum.photos/1920/1080?11",
+    participants: [
+      { name_es: "Participante 1", name_en: "Participant 1", image: "https://picsum.photos/400/400?21" },
+      { name_es: "Participante 2", name_en: "Participant 2", image: "https://picsum.photos/400/400?22" }
+    ]
+  },
+  {
+    id: 12,
+    title_es: "MEJOR OST DE SERIE/FILM THAI DE ROMANCE",
+    title_en: "BEST THAI ROMANCE OST",
+    description_es: "Vota por el mejor OST romántico.",
+    description_en: "Vote for the best romantic OST.",
+    imagenFondo: "https://picsum.photos/1920/1080?12",
+    participants: [
+      { name_es: "Participante 1", name_en: "Participant 1", image: "https://picsum.photos/400/400?23" },
+      { name_es: "Participante 2", name_en: "Participant 2", image: "https://picsum.photos/400/400?24" }
+    ]
+  },
+  {
+    id: 13,
+    title_es: "MEJOR SERIE/FILM THAI DE SUSPENSO/ACCIÓN",
+    title_en: "BEST THAI ACTION/THRILLER",
+    description_es: "Selecciona la mejor producción de acción.",
+    description_en: "Choose the best action/thriller production.",
+    imagenFondo: "https://picsum.photos/1920/1080?13",
+    participants: [
+      { name_es: "Participante 1", name_en: "Participant 1", image: "https://picsum.photos/400/400?25" },
+      { name_es: "Participante 2", name_en: "Participant 2", image: "https://picsum.photos/400/400?26" }
+    ]
+  },
+  {
+    id: 14,
+    title_es: "TRAYECTORIA ARTÍSTICA Y LEGADO MUSICAL",
+    title_en: "ARTISTIC CAREER AND MUSICAL LEGACY",
+    description_es: "Reconocimiento a la trayectoria artística.",
+    description_en: "Recognition of artistic career and legacy.",
+    imagenFondo: "https://picsum.photos/1920/1080?14",
+    participants: [
+      { name_es: "Participante 1", name_en: "Participant 1", image: "https://picsum.photos/400/400?27" },
+      { name_es: "Participante 2", name_en: "Participant 2", image: "https://picsum.photos/400/400?28" }
+    ]
+  },
+  {
+    id: 15,
+    title_es: "ELENCO MÁS POPULAR DEL AÑO",
+    title_en: "MOST POPULAR CAST OF THE YEAR",
+    description_es: "Vota por el elenco más popular del año.",
+    description_en: "Vote for the most popular cast of the year.",
+    imagenFondo: "https://picsum.photos/1920/1080?15",
+    participants: [
+      { name_es: "Participante 1", name_en: "Participant 1", image: "https://picsum.photos/400/400?29" },
+      { name_es: "Participante 2", name_en: "Participant 2", image: "https://picsum.photos/400/400?30" }
     ]
   }
 ];

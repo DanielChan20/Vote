@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faVoteYea, faBars, faX, faGlobe, faUser } from "@fortawesome/free-solid-svg-icons";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import LoginModal from "./LoginModal";
 import { useLanguage } from "../contexts/LanguageContext";
 import translations from "../translations";
@@ -13,10 +13,15 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
+
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const isVotesPage = location.pathname === "/votes";
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const toggleLang = () => setIsLangOpen(!isLangOpen);
+
   const changeLang = () => {
     toggleLanguage();
     setIsLangOpen(false);
@@ -27,34 +32,67 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="bg-[#0E224A] text-white px-4 md:px-10 py-4 md:py-5 flex justify-between items-center relative z-50">
+      <nav
+        className={`px-4 md:px-10 py-4 md:py-5 flex justify-between items-center relative z-50 transition duration-300 ${
+          isVotesPage ? "bg-[#C9A24A] text-black" : "bg-[#0E224A] text-white"
+        }`}
+      >
         
-        <Link to="/" className="font-bold text-xl tracking-wide text-white hover:text-[#E6C77A] transition duration-300">
+        <Link
+          to="/"
+          className={`font-bold text-xl tracking-wide transition duration-300 ${
+            isVotesPage ? "text-black hover:text-[#0E224A]" : "text-white hover:text-[#E6C77A]"
+          }`}
+        >
           Star Thai Studio
         </Link>
 
         <div className="hidden md:flex items-center gap-6 text-sm">
           
-          <Link to="/whatwedo" className="text-white hover:text-[#E6C77A] transition duration-300">
+          <Link
+            to="/whatwedo"
+            className={`transition duration-300 ${
+              isVotesPage ? "text-black hover:text-[#0E224A]" : "text-white hover:text-[#E6C77A]"
+            }`}
+          >
             {t.whatwedo}
           </Link>
 
-          <Link to="/events" className="text-white hover:text-[#E6C77A] transition duration-300">
+          <Link
+            to="/events"
+            className={`transition duration-300 ${
+              isVotesPage ? "text-black hover:text-[#0E224A]" : "text-white hover:text-[#E6C77A]"
+            }`}
+          >
             {t.events}
           </Link>
 
-          <Link to="/about" className="text-white hover:text-[#E6C77A] transition duration-300">
+          <Link
+            to="/about"
+            className={`transition duration-300 ${
+              isVotesPage ? "text-black hover:text-[#0E224A]" : "text-white hover:text-[#E6C77A]"
+            }`}
+          >
             {t.about}
           </Link>
 
-          <Link to="/contact" className="text-white hover:text-[#E6C77A] transition duration-300">
+          <Link
+            to="/contact"
+            className={`transition duration-300 ${
+              isVotesPage ? "text-black hover:text-[#0E224A]" : "text-white hover:text-[#E6C77A]"
+            }`}
+          >
             {t.contact}
           </Link>
 
-          {/* Botón VOTAR */}
+          {/* Botón VOTAR (NUEVO ESTILO) */}
           <button
             onClick={() => navigate("/votes")}
-            className="bg-[#E7C875] hover:bg-[#d6b25f] text-black font-semibold rounded-xl px-4 md:px-6 py-2 flex items-center gap-2 transition duration-300"
+            className={`border rounded-xl px-4 md:px-6 py-2 flex items-center gap-2 transition duration-300 ${
+              isVotesPage
+                ? "border-black text-black hover:bg-black hover:text-[#C9A24A]"
+                : "border-[#C9A24A] text-[#C9A24A] hover:bg-[#C9A24A] hover:text-black"
+            }`}
           >
             {t.vote}
             <FontAwesomeIcon icon={faVoteYea} />
@@ -63,7 +101,11 @@ export default function Navbar() {
           {/* Botón Login */}
           <button
             onClick={openLoginModal}
-            className="bg-transparent border border-white hover:bg-white hover:text-[#0E224A] rounded-xl px-4 md:px-6 py-2 flex items-center gap-2 transition duration-300"
+            className={`border rounded-xl px-4 md:px-6 py-2 flex items-center gap-2 transition duration-300 ${
+              isVotesPage
+                ? "border-black text-black hover:bg-black hover:text-[#C9A24A]"
+                : "border-white text-white hover:bg-white hover:text-[#0E224A]"
+            }`}
           >
             <FontAwesomeIcon icon={faUser} />
             {t.login}
@@ -73,7 +115,11 @@ export default function Navbar() {
           <div className="relative">
             <button
               onClick={toggleLang}
-              className="flex items-center gap-1 text-white hover:text-[#E6C77A] border border-white hover:border-[#E6C77A] rounded-xl px-4 py-2 transition duration-300"
+              className={`flex items-center gap-1 border rounded-xl px-4 py-2 transition duration-300 ${
+                isVotesPage
+                  ? "text-black border-black hover:text-[#0E224A] hover:border-[#0E224A]"
+                  : "text-white border-white hover:text-[#E6C77A] hover:border-[#E6C77A]"
+              }`}
             >
               <FontAwesomeIcon icon={faGlobe} />
               {language === 'es' ? 'ES' : 'EN'}
@@ -98,87 +144,42 @@ export default function Navbar() {
 
         {/* Mobile Button */}
         <div className="md:hidden">
-          <button onClick={toggleMenu} className="focus:outline-none transition">
+          <button onClick={toggleMenu}>
             <FontAwesomeIcon
               icon={isMenuOpen ? faX : faBars}
               size="lg"
-              className="text-white hover:text-[#E6C77A] transition duration-300"
+              className={`transition duration-300 ${
+                isVotesPage ? "text-black" : "text-white"
+              }`}
             />
           </button>
         </div>
 
         {/* Mobile Menu */}
         <div
-          className={`md:hidden fixed top-16 right-4 w-56 bg-[#0E224A]/95 backdrop-blur-md rounded-xl transition-transform transform ${
+          className={`md:hidden fixed top-16 right-4 w-56 rounded-xl backdrop-blur-md transition-transform transform ${
             isMenuOpen ? "translate-y-0 opacity-100" : "-translate-y-10 opacity-0 pointer-events-none"
-          }`}
+          } ${isVotesPage ? "bg-[#C9A24A]/95 text-black" : "bg-[#0E224A]/95 text-white"}`}
         >
-          <ul className="flex flex-col gap-4 p-4 text-white">
+          <ul className="flex flex-col gap-4 p-4">
             
-            <li>
-              <Link to="/whatwedo" className="text-white hover:text-[#E6C77A] transition duration-300 block" onClick={toggleMenu}>
-                {t.whatwedo}
-              </Link>
-            </li>
+            <li><Link to="/whatwedo" onClick={toggleMenu}>{t.whatwedo}</Link></li>
+            <li><Link to="/events" onClick={toggleMenu}>{t.events}</Link></li>
+            <li><Link to="/about" onClick={toggleMenu}>{t.about}</Link></li>
+            <li><Link to="/contact" onClick={toggleMenu}>{t.contact}</Link></li>
 
-            <li>
-              <Link to="/events" className="text-white hover:text-[#E6C77A] transition duration-300 block" onClick={toggleMenu}>
-                {t.events}
-              </Link>
-            </li>
-
-            <li>
-              <Link to="/about" className="text-white hover:text-[#E6C77A] transition duration-300 block" onClick={toggleMenu}>
-                {t.about}
-              </Link>
-            </li>
-
-            <li>
-              <Link to="/contact" className="text-white hover:text-[#E6C77A] transition duration-300 block" onClick={toggleMenu}>
-                {t.contact}
-              </Link>
-            </li>
-
+            {/* Botón votar mobile */}
             <li>
               <button
                 onClick={() => { navigate("/votes"); toggleMenu(); }}
-                className="bg-[#E7C875] hover:bg-[#d6b25f] text-black font-semibold rounded-xl px-4 py-2 flex items-center gap-2 w-full justify-center transition duration-300"
+                className={`border rounded-xl px-4 py-2 flex items-center gap-2 w-full justify-center ${
+                  isVotesPage
+                    ? "border-black text-black hover:bg-black hover:text-[#C9A24A]"
+                    : "border-[#C9A24A] text-[#C9A24A] hover:bg-[#C9A24A] hover:text-black"
+                }`}
               >
                 {t.vote} <FontAwesomeIcon icon={faVoteYea} />
               </button>
-            </li>
-
-            <li>
-              <button
-                onClick={() => { openLoginModal(); toggleMenu(); }}
-                className="bg-transparent border border-white hover:bg-white hover:text-[#0E224A] rounded-xl px-4 py-2 flex items-center gap-2 w-full justify-center transition duration-300"
-              >
-                <FontAwesomeIcon icon={faUser} /> {t.login}
-              </button>
-            </li>
-
-            <li className="relative">
-              <button
-                onClick={toggleLang}
-                className="flex items-center gap-1 w-full justify-center text-white hover:text-[#E6C77A] border border-white hover:border-[#E6C77A] rounded-xl px-4 py-2 transition duration-300"
-              >
-                <FontAwesomeIcon icon={faGlobe} /> {language === 'es' ? 'ES' : 'EN'}
-              </button>
-
-              {isLangOpen && (
-                <ul className="absolute right-0 mt-2 bg-white text-[#0E224A] rounded-xl shadow-lg overflow-hidden">
-                  <li>
-                    <button className="w-full px-4 py-2 hover:bg-gray-100" onClick={() => { changeLang(); toggleMenu(); }}>
-                      ES
-                    </button>
-                  </li>
-                  <li>
-                    <button className="w-full px-4 py-2 hover:bg-gray-100" onClick={() => { changeLang(); toggleMenu(); }}>
-                      EN
-                    </button>
-                  </li>
-                </ul>
-              )}
             </li>
 
           </ul>
