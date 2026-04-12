@@ -1,4 +1,3 @@
-// src/translations.js
 const translations = {
   es: {
     // Navbar
@@ -15,13 +14,15 @@ const translations = {
     hero: {
       title1: "CELEBRAMOS EL AMOR, EL TALENTO",
       title2: "Y LAS HISTORIAS QUE NOS UNEN",
-      text: "Promovemos eventos thai en mexico y una plataforma de votación diseñadas para la comunidad BL, donde los fans pueden apoyar a sus actores, series y parejas favoritas en una experiencia emocionante, segura y transparente.",
+      text: "Una premiación que reconoce a los artistas tailandeses más destacados y populares del año.",
+      instagramText: "Sigue a Top Piyawat en Instagram",
+      instagramUser: "@tppiyawat",
     },
     // ConceptSection
     concept: {
       title: "DEL CONCEPTO A LA",
       highlight: "REALIDAD",
-      text: "Creamos experiencias memorables alineadas a la estrategia de tu marca. Nuestro equipo global gestiona cada detalle para lograr eventos excepcionales.",
+      text: "Somos una plataforma global de premios impulsada por fans que conecta el entretenimiento tailandés con audiencias internacionales a través de una experiencia memorable que nos acerca a nuestras estrellas favoritas.",
     },
     // ShowVote
     showVote: {
@@ -38,9 +39,9 @@ const translations = {
     about: {
       breadcrumb: "Sobre Nosotros",
       title: "ACERCA DE NOSOTROS",
-      p1: "Somos Encore Asian Events, expertos en producción de eventos culturales y tecnológicos en Tailandia. Nuestro objetivo es crear experiencias memorables que conecten a las marcas con su público de manera única.",
+      p1: "Somos una plataforma global de premios impulsada por fans que conecta el entretenimiento tailandés con audiencias internacionales a través de una experiencia memorable que nos acerca a nuestras estrellas favoritas.",
       p2: "Desde 2015 hemos organizado más de 300 eventos, desde exposiciones internacionales hasta festivales gastronómicos. Nuestro equipo combina creatividad, tecnología y logística de alto nivel para garantizar que cada evento sea un éxito.",
-      footer1: "© 2026 Encore Asian Events. Todos los derechos reservados.",
+      footer1: "© 2026 Star Thai Studio. Todos los derechos reservados.",
       footer2: "Al usar este sitio, aceptas nuestros Términos y Política de Privacidad. La información proporcionada será utilizada únicamente para fines relacionados con los eventos y votaciones.",
       footer3: "Prohibida la reproducción total o parcial de los contenidos sin autorización previa. Para consultas legales, contacta a nuestro equipo de soporte.",
     },
@@ -85,19 +86,20 @@ const translations = {
       loginLink: "Inicia sesión",
     },
     events: {
-    breadcrumb: "Eventos Thai",
-    title: "Próximos Eventos Thai",
-    description: "Sumérgete en la cultura tailandesa con nuestros eventos exclusivos: desde festivales BL, conciertos de artistas tailandeses, ferias gastronómicas y experiencias tecnológicas. ¡Vive la magia de Tailandia!",
-    no_events: "No hay eventos este mes."
+      breadcrumb: "Eventos Thai",
+      title: "Próximos Eventos Thai",
+      description: "Sumérgete en la cultura tailandesa con nuestros eventos exclusivos: desde festivales BL, conciertos de artistas tailandeses, ferias gastronómicas y experiencias tecnológicas. ¡Vive la magia de Tailandia!",
+      no_events: "No hay eventos este mes."
+    },
+    footer: {
+      description: "Todos los derechos reservados.",
+      company_title: "Empresa",
+      legal_title: "Legal",
+      privacy: "Privacidad",
+      terms: "Términos"
+    }
   },
-  footer: {
-    description: "Producción global de eventos empresariales.",
-    company_title: "Empresa",
-    legal_title: "Legal",
-    privacy: "Privacidad",
-    terms: "Términos"
-  }
-  },
+
   en: {
     // Navbar
     navbar: {
@@ -189,7 +191,7 @@ const translations = {
     no_events: "No events this month."
   },
   footer: {
-    description: "Global corporate event production.",
+    description: "All rights reserved.",
     company_title: "Company",
     legal_title: "Legal",
     privacy: "Privacy",

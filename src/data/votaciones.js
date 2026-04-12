@@ -2,7 +2,7 @@ const votaciones = [
   {
     id: 1,
     title_es: "MEJOR SERIE CON TEMÁTICA BL",
-    title_en: "BEST BL SERIES",
+    title_en: "LOVE IS LOVE: MOST IMPACT BL SERIES",
     description_es: "Vota por la mejor serie BL del año.",
     description_en: "Vote for the best BL series of the year.",
     imagenFondo: "https://picsum.photos/1920/1080?1",
@@ -14,7 +14,7 @@ const votaciones = [
   {
     id: 2,
     title_es: "MEJOR SERIE CON TEMÁTICA GL",
-    title_en: "BEST GL SERIES",
+    title_en: "LOVE IS LOVE: MOST IMPACT GL SERIES",
     description_es: "Vota por la mejor serie GL del año.",
     description_en: "Vote for the best GL series of the year.",
     imagenFondo: "https://picsum.photos/1920/1080?2",
@@ -26,7 +26,7 @@ const votaciones = [
   {
     id: 3,
     title_es: "MEJOR SERIE LAKORN",
-    title_en: "BEST LAKORN SERIES",
+    title_en: "OUTSTANDING LOVE IS STILL VALID",
     description_es: "Selecciona la mejor serie Lakorn.",
     description_en: "Choose the best Lakorn series.",
     imagenFondo: "https://picsum.photos/1920/1080?3",
@@ -38,7 +38,7 @@ const votaciones = [
   {
     id: 4,
     title_es: "MEJOR PELÍCULA LGBTQ+",
-    title_en: "BEST LGBTQ+ MOVIE",
+    title_en: "LGBTQ+ ON THE BIG SCREEN",
     description_es: "Vota por la mejor película LGBTQ+.",
     description_en: "Vote for the best LGBTQ+ movie.",
     imagenFondo: "https://picsum.photos/1920/1080?4",
@@ -50,7 +50,7 @@ const votaciones = [
   {
     id: 5,
     title_es: "MEJOR PELÍCULA TAILANDESA",
-    title_en: "BEST THAI MOVIE",
+    title_en: "THAI TALENT ON THE BIG SCREEN",
     description_es: "Selecciona la mejor película tailandesa.",
     description_en: "Choose the best Thai movie.",
     imagenFondo: "https://picsum.photos/1920/1080?5",
@@ -62,7 +62,7 @@ const votaciones = [
   {
     id: 6,
     title_es: "CANCIÓN THAI CON MAYOR IMPACTO EN LATAM",
-    title_en: "THAI SONG WITH MOST IMPACT IN LATAM",
+    title_en: "MUSIC: CULTURAL CONNECTION",
     description_es: "Vota por la canción más influyente.",
     description_en: "Vote for the most impactful song.",
     imagenFondo: "https://picsum.photos/1920/1080?6",
@@ -74,7 +74,7 @@ const votaciones = [
   {
     id: 7,
     title_es: "CANTANTE THAI CON MAYOR IMPACTO EN LATAM",
-    title_en: "THAI SINGER WITH MOST IMPACT IN LATAM",
+    title_en: "SINGER: A LIFE INSPIRATION",
     description_es: "Selecciona al cantante más influyente.",
     description_en: "Choose the most impactful singer.",
     imagenFondo: "https://picsum.photos/1920/1080?7",
@@ -86,7 +86,7 @@ const votaciones = [
   {
     id: 8,
     title_es: "GRUPO THAI CON MAYOR IMPACTO EN LATAM",
-    title_en: "THAI GROUP WITH MOST IMPACT IN LATAM",
+    title_en: "GROUP: A LIFE INSPIRATION",
     description_es: "Vota por el grupo más influyente.",
     description_en: "Vote for the most impactful group.",
     imagenFondo: "https://picsum.photos/1920/1080?8",
@@ -98,7 +98,7 @@ const votaciones = [
   {
     id: 9,
     title_es: "ACTOR/ACTRIZ/GRUPO THAI CON MAYOR IMPACTO EN LATAM",
-    title_en: "THAI ACTOR/ACTRESS/GROUP WITH MOST IMPACT IN LATAM",
+    title_en: "RAISING ARTIST: A LIFE INSPIRATION",
     description_es: "Elige el talento con mayor impacto.",
     description_en: "Choose the most impactful talent.",
     imagenFondo: "https://picsum.photos/1920/1080?9",
@@ -110,7 +110,7 @@ const votaciones = [
   {
     id: 10,
     title_es: "MEJOR PAREJA BL (FICCIÓN)",
-    title_en: "BEST BL COUPLE (FICTION)",
+    title_en: "THE MAGIC OF LOVE: BEST BL COUPLE",
     description_es: "Vota por la mejor pareja BL.",
     description_en: "Vote for the best BL couple.",
     imagenFondo: "https://picsum.photos/1920/1080?10",
@@ -122,7 +122,7 @@ const votaciones = [
   {
     id: 11,
     title_es: "MEJOR PAREJA GL (FICCIÓN)",
-    title_en: "BEST GL COUPLE (FICTION)",
+    title_en: "THE MAGIC OF LOVE: BEST GL COUPLE",
     description_es: "Selecciona la mejor pareja GL.",
     description_en: "Choose the best GL couple.",
     imagenFondo: "https://picsum.photos/1920/1080?11",
@@ -134,7 +134,7 @@ const votaciones = [
   {
     id: 12,
     title_es: "MEJOR OST DE SERIE/FILM THAI DE ROMANCE",
-    title_en: "BEST THAI ROMANCE OST",
+    title_en: "MUSIC & LOVE: BEST ROMANTIC OST",
     description_es: "Vota por el mejor OST romántico.",
     description_en: "Vote for the best romantic OST.",
     imagenFondo: "https://picsum.photos/1920/1080?12",
@@ -146,7 +146,7 @@ const votaciones = [
   {
     id: 13,
     title_es: "MEJOR SERIE/FILM THAI DE SUSPENSO/ACCIÓN",
-    title_en: "BEST THAI ACTION/THRILLER",
+    title_en: "THE ART OF TRAGEDY",
     description_es: "Selecciona la mejor producción de acción.",
     description_en: "Choose the best action/thriller production.",
     imagenFondo: "https://picsum.photos/1920/1080?13",
@@ -158,7 +158,7 @@ const votaciones = [
   {
     id: 14,
     title_es: "TRAYECTORIA ARTÍSTICA Y LEGADO MUSICAL",
-    title_en: "ARTISTIC CAREER AND MUSICAL LEGACY",
+    title_en: "SPECIAL SKYLINE: ARTIST CAREER & MUSICAL LEGACY",
     description_es: "Reconocimiento a la trayectoria artística.",
     description_en: "Recognition of artistic career and legacy.",
     imagenFondo: "https://picsum.photos/1920/1080?14",
@@ -170,7 +170,7 @@ const votaciones = [
   {
     id: 15,
     title_es: "ELENCO MÁS POPULAR DEL AÑO",
-    title_en: "MOST POPULAR CAST OF THE YEAR",
+    title_en: "SPECIAL WINNER: CREW OF THE YEAR",
     description_es: "Vota por el elenco más popular del año.",
     description_en: "Vote for the most popular cast of the year.",
     imagenFondo: "https://picsum.photos/1920/1080?15",

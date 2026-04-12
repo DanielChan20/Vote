@@ -1,7 +1,7 @@
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHouse, faEnvelope } from "@fortawesome/free-solid-svg-icons";
-import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
+import { faInstagram, faXTwitter, faTiktok } from "@fortawesome/free-brands-svg-icons";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../contexts/LanguageContext";
 import translations from "../translations";
@@ -39,28 +39,55 @@ export default function Contact() {
               {t.text}
             </p>
 
-            {/* Botones */}
-            <div className="flex flex-col sm:flex-row gap-4">
+            {/* Contacto */}
+            <div className="flex flex-col gap-4">
 
-              {/* WhatsApp (se mantiene verde por UX estándar) */}
+              {/* Email */}
               <a
-                href="https://wa.me/5211234567890"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-green-500 hover:bg-green-600 text-white rounded-xl px-6 py-3 flex items-center gap-2 transition"
-              >
-                <FontAwesomeIcon icon={faWhatsapp} />
-                {t.whatsapp}
-              </a>
-
-              {/* Email con color principal */}
-              <a
-                href="mailto:info@tuevento.com"
-                className="bg-[#0E224A] hover:bg-[#0b1a38] text-white rounded-xl px-6 py-3 flex items-center gap-2 transition"
+                href="mailto:starthaistudio@gmail.com"
+                className="bg-[#0E224A] hover:bg-[#0b1a38] text-white rounded-xl px-6 py-3 flex items-center gap-2 transition w-fit"
               >
                 <FontAwesomeIcon icon={faEnvelope} />
-                {t.email}
+                starthaistudio@gmail.com
               </a>
+
+              {/* Redes sociales estilo WhatsApp */}
+              <div className="flex flex-col sm:flex-row gap-4">
+
+                {/* Instagram */}
+                <a
+                  href="https://instagram.com/starthaistudio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-pink-500 hover:bg-pink-600 text-white rounded-xl px-6 py-3 flex items-center gap-2 transition"
+                >
+                  <FontAwesomeIcon icon={faInstagram} />
+                  Instagram
+                </a>
+
+                {/* X */}
+                <a
+                  href="https://x.com/starthaistudio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-black hover:bg-gray-800 text-white rounded-xl px-6 py-3 flex items-center gap-2 transition"
+                >
+                  <FontAwesomeIcon icon={faXTwitter} />
+                  X
+                </a>
+
+                {/* TikTok */}
+                <a
+                  href="https://tiktok.com/@starthaistudio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-gray-900 hover:bg-black text-white rounded-xl px-6 py-3 flex items-center gap-2 transition"
+                >
+                  <FontAwesomeIcon icon={faTiktok} />
+                  TikTok
+                </a>
+
+              </div>
 
             </div>
           </div>

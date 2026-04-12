@@ -32,9 +32,6 @@ export default function About() {
             <p className="text-gray-600 mb-4 text-sm md:text-base">
               {t.p1}
             </p>
-            <p className="text-gray-600 text-sm md:text-base">
-              {t.p2}
-            </p>
           </div>
 
           {/* Imagen */}
