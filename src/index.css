@@ -26,6 +26,8 @@ body {
   min-height: 100vh;
   line-height: 1.6; /* Opcional, mejora legibilidad */
   font-weight: 400;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 /* Estilos para encabezados: usar Cinzel en mayúsculas */
@@ -79,4 +81,24 @@ button[cursor-not-allowed],
 /* Clase específica para el cursor de prohibido */
 .cursor-no-permitido {
   cursor: not-allowed !important;
+}
+
+.break-words {
+  word-break: break-word;
+  white-space: normal;
+}
+
+.min-h-screen {
+  min-height: 100vh;
+}
+
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+}
+
+img {
+  will-change: transform;
+  backface-visibility: hidden;
 }

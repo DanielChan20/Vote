@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight, faVoteYea } from "@fortawesome/free-solid-svg-icons";
 import votacionesData from "../data/votaciones";
@@ -13,23 +13,46 @@ export default function ShowVote() {
   const [votaciones, setVotaciones] = useState(votacionesData);
   const [indexActivo, setIndexActivo] = useState(0);
   const [participanteIndex, setParticipanteIndex] = useState(0);
+  const intervalRef = useRef(null);
+  const isChangingRef = useRef(false); // ← NUEVO: evitar cambios rápidos
 
   const votacionActual = votaciones[indexActivo];
   const participantes = votacionActual?.participants || [];
 
-  // Reiniciar el índice del participante cuando cambia la votación activa
+  // Cambiar categoría sin que se trabe
+  const cambiarCategoria = (nuevoIndex) => {
+    if (isChangingRef.current) return; // ← Si ya está cambiando, ignorar
+    if (nuevoIndex === indexActivo) return; // ← Si es la misma, ignorar
+    
+    isChangingRef.current = true;
+    setIndexActivo(nuevoIndex);
+    
+    setTimeout(() => {
+      isChangingRef.current = false;
+    }, 300); // ← Bloquea por 300ms
+  };
+
+  useEffect(() => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+    }
+    
+    if (participantes.length > 1) {
+      intervalRef.current = setInterval(() => {
+        setParticipanteIndex((prev) => (prev + 1) % participantes.length);
+      }, 5000);
+    }
+    
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, [indexActivo, participantes.length]);
+
   useEffect(() => {
     setParticipanteIndex(0);
   }, [indexActivo]);
-
-  // Rotación automática de imágenes de participantes cada 5 segundos
-  useEffect(() => {
-    if (participantes.length === 0) return;
-    const interval = setInterval(() => {
-      setParticipanteIndex((prev) => (prev + 1) % participantes.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, [participantes.length, indexActivo]); // Reinicia el intervalo si cambia la votación
 
   if (!votaciones.length) return null;
 
@@ -38,30 +61,36 @@ export default function ShowVote() {
   const imagenFondo = participantes[participanteIndex]?.image || votacionActual.imagenFondo;
 
   return (
-    <section className="relative h-screen w-full overflow-hidden">
-      {/* Imagen de fondo: participante actual */}
+    <section className="relative min-h-screen w-full overflow-hidden">
       <img
         src={imagenFondo}
-        className="absolute w-full h-full object-cover transition duration-1000"
+        className="absolute top-0 left-0 w-full h-full object-cover transition duration-700 -z-10"
         alt="Participante"
+        onError={(e) => {
+          e.target.style.opacity = "0.5";
+        }}
       />
-      <div className="absolute inset-0 bg-black/60" />
+      <div className="absolute inset-0 bg-black/60 -z-10" />
 
-      <div className="relative z-10 h-full flex flex-col justify-center px-6 md:px-20 text-white">
-        <div className="max-w-3xl">
-          <h1 className="text-4xl md:text-6xl font-bold">{titulo}</h1>
-          <p className="mt-6 text-lg md:text-xl text-gray-200">{descripcion}</p>
+      <div className="relative z-10 flex flex-col justify-center min-h-screen px-4 md:px-20 py-20">
+        <div className="w-full max-w-4xl mx-auto">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold break-words leading-tight text-center md:text-left text-white">
+            {titulo}
+          </h1>
+          <p className="mt-4 text-base md:text-lg text-gray-200 text-center md:text-left">
+            {descripcion}
+          </p>
         </div>
 
-        <div className="mt-16 space-y-7">
+        <div className="mt-12 space-y-4 max-w-2xl mx-auto md:mx-0">
           {votaciones.map((item, i) => {
             const itemTitulo = language === 'es' ? item.title_es : item.title_en;
             return (
               <div
                 key={item.id}
-                onMouseEnter={() => setIndexActivo(i)}
-                className={`cursor-pointer text-lg md:text-xl transition ${
-                  i === indexActivo ? "text-gold" : "text-white/70"
+                onMouseEnter={() => cambiarCategoria(i)}
+                className={`cursor-pointer text-base md:text-lg transition text-center md:text-left ${
+                  i === indexActivo ? "text-[#E3B24C] font-semibold" : "text-white/70 hover:text-white/90"
                 }`}
               >
                 {itemTitulo}
@@ -70,22 +99,21 @@ export default function ShowVote() {
           })}
         </div>
 
-        <div className="mt-20 relative w-screen left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-[#E3B24C] py-3 overflow-hidden my-6">
-          <div className="max-w-screen-xl mx-auto px-6 md:px-20">
+        <div className="mt-12 relative w-screen left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-[#E3B24C] py-4 md:py-5 overflow-hidden shadow-lg">
+          <div className="max-w-screen-xl mx-auto px-4">
             <div className="marquee">
-              <span className="text-[#0A0A0A] font-semibold text-lg md:text-xl">
-                {t.marquee.repeat(8)}
+              <span className="text-[#0A0A0A] font-black text-xl md:text-2xl uppercase tracking-wider inline-block whitespace-nowrap">
+                 {t.marquee}  {t.marquee}  {t.marquee}  {t.marquee}  {t.marquee}  {t.marquee}
               </span>
             </div>
           </div>
         </div>
 
-        <div className="mt-5 flex justify-center">
+        <div className="mt-8 flex justify-center">
           <Link
             to="/votes"
-            className="mt-8 bg-[#8A6A2F] hover:bg-[#C99A3A] rounded-xl px-8 py-3 flex gap-3 items-center mx-auto transition text-white font-medium no-underline"
+            className="bg-[#8A6A2F] hover:bg-[#C99A3A] rounded-xl px-8 py-3 flex gap-3 items-center transition text-white font-medium no-underline"
           >
-            <FontAwesomeIcon icon={faVoteYea} />
             {t.button}
             <FontAwesomeIcon icon={faArrowRight} />
           </Link>
