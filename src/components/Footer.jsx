@@ -9,8 +9,7 @@ export default function Footer() {
   const nav = translations[language].navbar;
 
   const location = useLocation();
-  const isVotesPage = location.pathname === "/votes";
-
+const isVotesPage = location.pathname.startsWith("/votar") || location.pathname === "/votes";
   return (
     <footer
       className={`px-4 md:px-10 py-10 md:py-12 text-sm transition duration-300 ${

@@ -14,64 +14,76 @@ export default function VotesInformation() {
 
   return (
     <>
-      <section className="bg-gradient-to-b from-[#0A0A0A] via-[#0A0A0A] to-[#8A6A2F]">
+      <section className="bg-gradient-to-b from-[#0A0A0A] via-[#0A0A0A] to-[#8A6A2F] py-16 md:py-24">
+        <div className="container mx-auto px-4 md:px-10">
+          {/* Layout de dos columnas */}
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16 max-w-6xl mx-auto">
+            
+            {/* Columna Izquierda - Contenido textual */}
+            <div className="flex-1 text-center lg:text-left">
+              <h2 className="text-3xl md:text-5xl font-semibold text-white tracking-wide leading-tight mb-6">
+                {t.title}{" "}
+                <span className="text-[#C9A24A]">{t.highlight}</span>
+              </h2>
 
-        <div className="px-4 md:px-10 pt-16 md:pt-24 pb-16 md:pb-24 flex flex-col items-center text-center max-w-3xl mx-auto gap-10">
+              <p className="text-gray-300 text-base md:text-lg leading-relaxed mb-8">
+                {t.text}
+              </p>
 
-          {/* 1. Título */}
-          <h2 className="text-3xl md:text-5xl font-semibold text-white tracking-wide leading-tight">
-            {t.title}{" "}
-            <span className="text-[#C9A24A]">{t.highlight}</span>
-          </h2>
+              <div className="mb-8">
+                <h3 className="text-4xl md:text-5xl font-semibold text-white tracking-wide">
+                  ISTA 2026
+                </h3>
+                <p className="text-gray-300 text-lg md:text-xl mt-2">
+                  Tu voto. Tu Estrella. Tu Momento.
+                </p>
+              </div>
 
-          {/* 2. Texto */}
-          <p className="text-gray-300 text-base md:text-lg leading-relaxed">
-            {t.text}
-          </p>
+              {/* Botones centrados */}
+              <div className="flex flex-col items-center lg:items-center gap-4">
+                <button
+                  onClick={() => navigate("/votes")}
+                  className="bg-[#C9A24A] hover:bg-[#b8933f] text-black font-semibold px-8 py-3 rounded-xl transition duration-300 shadow-lg w-full sm:w-auto"
+                >
+                  Categorías
+                </button>
 
-          {/* 3. Imagen */}
-          <img
-            src="/images/Logo-ISTA-NVO-02.png"
-            alt="ISTA 2026"
-            className="rounded-2xl shadow-xl w-full max-w-sm md:max-w-md h-auto object-cover"
-          />
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <button
+                    onClick={() => setShowMechanics(true)}
+                    className="border border-white text-white hover:bg-white hover:text-black font-medium px-8 py-3 rounded-xl transition duration-300"
+                  >
+                    Mecánica de votación
+                  </button>
 
-          {/* 4. Título ISTA + subtítulo */}
-          <div className="flex flex-col items-center gap-2">
-            <h3 className="text-4xl md:text-5xl font-semibold text-white tracking-wide">
-              ISTA 2026
-            </h3>
-            <p className="text-gray-300 text-lg md:text-xl">
-              Tu voto. Tu Estrella. Tu Momento.
-            </p>
-          </div>
+                  <button
+                    onClick={() => setShowTerms(true)}
+                    className="border border-white text-white hover:bg-white hover:text-black font-medium px-8 py-3 rounded-xl transition duration-300"
+                  >
+                    Términos y condiciones
+                  </button>
+                </div>
+              </div>
+            </div>
 
-          {/* 5. Botones */}
-          <div className="flex flex-col items-center gap-4 w-full">
-            <button
-              onClick={() => navigate("/votes")}
-              className="bg-[#C9A24A] hover:bg-[#b8933f] text-black font-semibold px-8 py-3 rounded-xl transition duration-300 shadow-lg w-full sm:w-auto"
-            >
-              Categorías
-            </button>
-
-            <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-              <button
-                onClick={() => setShowMechanics(true)}
-                className="border border-white text-white hover:bg-white hover:text-black font-medium px-8 py-3 rounded-xl transition duration-300 w-full sm:w-auto"
-              >
-                Mecánica de votación
-              </button>
-
-              <button
-                onClick={() => setShowTerms(true)}
-                className="border border-white text-white hover:bg-white hover:text-black font-medium px-8 py-3 rounded-xl transition duration-300 w-full sm:w-auto"
-              >
-                Términos y condiciones
-              </button>
+            {/* Columna Derecha - Imagen */}
+            <div className="flex-1 flex justify-center lg:justify-end">
+              <div className="relative group">
+                {/* Efecto de brillo detrás de la imagen */}
+                <div className="absolute inset-0 bg-[#C9A24A] rounded-2xl blur-2xl opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                
+                <img
+                  src="/images/Logo-ISTA-NVO-02.png"
+                  alt="ISTA 2026"
+                  className="relative rounded-2xl shadow-2xl w-full max-w-sm md:max-w-md h-auto object-cover transform transition duration-500 group-hover:scale-105"
+                />
+                
+                {/* Decoración esquinas doradas */}
+                <div className="absolute -top-3 -left-3 w-8 h-8 border-t-4 border-l-4 border-[#C9A24A] rounded-tl-lg"></div>
+                <div className="absolute -bottom-3 -right-3 w-8 h-8 border-b-4 border-r-4 border-[#C9A24A] rounded-br-lg"></div>
+              </div>
             </div>
           </div>
-
         </div>
       </section>
 

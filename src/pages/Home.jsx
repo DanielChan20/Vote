@@ -1,4 +1,5 @@
 import Hero from "../components/Hero";
+import HeroVideo from "../components/HeroVideo";
 import ConceptSection from "../components/ConceptSection";
 import NewsCards from "../components/NewsCards";
 import ResourcesBanner from "../components/ResourcesBanner";
@@ -10,13 +11,14 @@ export default function Home() {
   return (
     <>
       <Hero />
+      
       <ConceptSection />
+      <HeroVideo />
       <VotesInformation/>
       <ShowVote />
       {/*
             <NewsCards />
       */}
-
       <Partners/>
     </>
   );

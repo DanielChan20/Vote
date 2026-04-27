@@ -17,8 +17,7 @@ export default function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const isVotesPage = location.pathname === "/votes";
-
+const isVotesPage = location.pathname.startsWith("/votar") || location.pathname === "/votes";
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const toggleLang = () => setIsLangOpen(!isLangOpen);
 
