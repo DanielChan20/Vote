@@ -6,11 +6,13 @@ import About from './pages/About';
 import Votes from './pages/Votes';
 import Contact from './pages/Contact';
 import VotePage from './components/VotePage';
+import ScrollToTop from './components/ScrollToTop';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 export default function AppRouter() {
   return (
     <BrowserRouter>
+    <ScrollToTop />
       <Routes>
         <Route path="/" element={<Layout><Home /></Layout>} />
         <Route path="/whatwedo" element={<Layout><WhatWeDo /></Layout>} />

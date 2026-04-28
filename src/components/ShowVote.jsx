@@ -14,22 +14,21 @@ export default function ShowVote() {
   const [indexActivo, setIndexActivo] = useState(0);
   const [participanteIndex, setParticipanteIndex] = useState(0);
   const intervalRef = useRef(null);
-  const isChangingRef = useRef(false); // ← NUEVO: evitar cambios rápidos
+  const isChangingRef = useRef(false);
 
   const votacionActual = votaciones[indexActivo];
   const participantes = votacionActual?.participants || [];
 
-  // Cambiar categoría sin que se trabe
   const cambiarCategoria = (nuevoIndex) => {
-    if (isChangingRef.current) return; // ← Si ya está cambiando, ignorar
-    if (nuevoIndex === indexActivo) return; // ← Si es la misma, ignorar
+    if (isChangingRef.current) return;
+    if (nuevoIndex === indexActivo) return;
     
     isChangingRef.current = true;
     setIndexActivo(nuevoIndex);
     
     setTimeout(() => {
       isChangingRef.current = false;
-    }, 300); // ← Bloquea por 300ms
+    }, 300);
   };
 
   useEffect(() => {
@@ -109,13 +108,13 @@ export default function ShowVote() {
           </div>
         </div>
 
+        {/* BOTÓN CON EL MISMO ESTILO QUE "Categorías" */}
         <div className="mt-8 flex justify-center">
           <Link
             to="/votes"
-            className="bg-[#8A6A2F] hover:bg-[#C99A3A] rounded-xl px-8 py-3 flex gap-3 items-center transition text-white font-medium no-underline"
+            className="bg-[#C9A24A] hover:bg-[#b8933f] text-black font-semibold px-8 py-3 rounded-xl transition duration-300 shadow-lg"
           >
             {t.button}
-            <FontAwesomeIcon icon={faArrowRight} />
           </Link>
         </div>
       </div>
