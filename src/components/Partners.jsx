@@ -12,11 +12,7 @@ export default function Partners() {
       logo: "/images/logo-red-global-th.png",
       url: "https://www.instagram.com/redglobalmxth/",
     },
-    {
-      name: "Restaurante Macaria",
-      logo: "/images/logo-macaria.png", // 👈 luego reemplazas
-      url: "#", // 👈 luego agregas su red social
-    },
+
   ];
 
   return (
