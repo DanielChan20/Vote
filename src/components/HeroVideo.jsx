@@ -11,7 +11,7 @@ export default function HeroVideo() {
         <div className="flex flex-col gap-4">
           {/* Etiqueta */}
           <p className="text-xs uppercase tracking-widest text-gray-400 font-medium">
-            {language === "es" ? "Embajador oficial 2026" : "Official Ambassador 2026"}
+            {language === "es" ? "Conoce a nuestro Embajador oficial 2026" : "Official Ambassador 2026"}
           </p>
 
           {/* Nombre */}

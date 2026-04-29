@@ -35,17 +35,17 @@ export default function VotesInformation() {
                   ISTA 2026
                 </h3>
                 <p className="text-gray-300 text-lg md:text-xl mt-2">
-                  Tu voto. Tu Estrella. Tu Momento.
+                  {t.istaTagline}
                 </p>
               </div>
 
-              {/* Botones centrados */}
+              {/* Botones dentro de la columna izquierda - TAMAÑO NORMAL */}
               <div className="flex flex-col items-center lg:items-center gap-4">
                 <button
                   onClick={() => navigate("/votes")}
-                  className="bg-[#C9A24A] hover:bg-[#b8933f] text-black font-semibold px-8 py-3 rounded-xl transition duration-300 shadow-lg w-full sm:w-auto"
+                  className="bg-[#C9A24A] hover:bg-[#b8933f] text-black font-semibold px-8 py-3 rounded-xl transition duration-300 shadow-lg"
                 >
-                  Categorías
+                  {t.categoriesButton}
                 </button>
 
                 <div className="flex flex-col sm:flex-row gap-4">
@@ -53,14 +53,14 @@ export default function VotesInformation() {
                     onClick={() => setShowMechanics(true)}
                     className="border border-white text-white hover:bg-white hover:text-black font-medium px-8 py-3 rounded-xl transition duration-300"
                   >
-                    Mecánica de votación
+                    {t.mechanicsButton}
                   </button>
 
                   <button
                     onClick={() => setShowTerms(true)}
                     className="border border-white text-white hover:bg-white hover:text-black font-medium px-8 py-3 rounded-xl transition duration-300"
                   >
-                    Términos y condiciones
+                    {t.termsButton}
                   </button>
                 </div>
               </div>
@@ -69,7 +69,6 @@ export default function VotesInformation() {
             {/* Columna Derecha - Imagen */}
             <div className="flex-1 flex justify-center lg:justify-end">
               <div className="relative group">
-                {/* Efecto de brillo detrás de la imagen */}
                 <div className="absolute inset-0 bg-[#C9A24A] rounded-2xl blur-2xl opacity-20 group-hover:opacity-40 transition duration-500"></div>
                 
                 <img
@@ -78,12 +77,21 @@ export default function VotesInformation() {
                   className="relative rounded-2xl shadow-2xl w-full max-w-sm md:max-w-md h-auto object-cover transform transition duration-500 group-hover:scale-105"
                 />
                 
-                {/* Decoración esquinas doradas */}
                 <div className="absolute -top-3 -left-3 w-8 h-8 border-t-4 border-l-4 border-[#C9A24A] rounded-tl-lg"></div>
                 <div className="absolute -bottom-3 -right-3 w-8 h-8 border-b-4 border-r-4 border-[#C9A24A] rounded-br-lg"></div>
               </div>
             </div>
           </div>
+
+          <div className="flex justify-center mt-12">
+            <button
+              onClick={() => navigate("/votes")}
+              className="bg-[#C9A24A] hover:bg-[#b8933f] text-black font-semibold px-10 py-4 rounded-xl transition duration-300 shadow-lg"
+            >
+              {t.voteNowButton}
+            </button>
+          </div>
+
         </div>
       </section>
 

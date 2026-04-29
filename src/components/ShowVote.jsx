@@ -108,11 +108,10 @@ export default function ShowVote() {
           </div>
         </div>
 
-        {/* BOTÓN CON EL MISMO ESTILO QUE "Categorías" */}
         <div className="mt-8 flex justify-center">
           <Link
             to="/votes"
-            className="bg-[#C9A24A] hover:bg-[#b8933f] text-black font-semibold px-8 py-3 rounded-xl transition duration-300 shadow-lg"
+            className="bg-[#C9A24A] hover:bg-[#b8933f] text-black font-semibold px-10 py-4 rounded-xl transition duration-300 shadow-lg"
           >
             {t.button}
           </Link>

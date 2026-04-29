@@ -48,17 +48,17 @@ const isVotesPage = location.pathname.startsWith("/votar") || location.pathname 
 
         <div className="hidden md:flex items-center gap-6 text-sm">
           
-          <Link to="/whatwedo" className={`transition duration-300 ${
+        { /* <Link to="/whatwedo" className={`transition duration-300 ${
             isVotesPage ? "text-black hover:text-[#0E224A]" : "text-white hover:text-[#E6C77A]"
           }`}>
             {t.whatwedo}
-          </Link>
+          </Link>*/}
 
-          <Link to="/events" className={`transition duration-300 ${
+         {/* <Link to="/events" className={`transition duration-300 ${
             isVotesPage ? "text-black hover:text-[#0E224A]" : "text-white hover:text-[#E6C77A]"
           }`}>
             {t.events}
-          </Link>
+          </Link> */}
 
           <Link to="/about" className={`transition duration-300 ${
             isVotesPage ? "text-black hover:text-[#0E224A]" : "text-white hover:text-[#E6C77A]"
