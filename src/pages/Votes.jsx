@@ -23,14 +23,18 @@ function VoteCard({ vote }) {
           {title}
         </h3>
       </Link>
+
       {description && (
         <p className="text-gray-200 text-sm md:text-base mb-4 text-center md:text-left">
           {description}
         </p>
       )}
+
       <div className="flex flex-wrap justify-center gap-6">
-        {vote.candidates?.map((participant, idx) => {
-          const participantName = language === "es" ? participant.name_es : participant.name_en;
+        {(vote.candidates || []).map((participant, idx) => {
+          const participantName =
+            language === "es" ? participant.name_es : participant.name_en;
+
           return (
             <Link
               key={idx}
@@ -38,11 +42,13 @@ function VoteCard({ vote }) {
               className="w-36 sm:w-40 md:w-44 lg:w-48 aspect-[2/3] relative group overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-shadow block"
             >
               <img
-                src={IMAGE_BASE + participant.image}
+                src={participant.image ? IMAGE_BASE + participant.image : ""}
                 alt={participantName}
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
               />
+
               <div className="absolute inset-0 bg-black/20 group-hover:bg-black/60 transition-colors" />
+
               <div className="absolute inset-0 flex flex-col justify-end p-4 text-white">
                 <span className="text-sm md:text-base font-bold text-center drop-shadow-md">
                   {participantName}
@@ -59,16 +65,24 @@ function VoteCard({ vote }) {
 export default function Votes({ initialScroll = false }) {
   const { language } = useLanguage();
   const t = translations[language].votes;
+
   const [votes, setVotes] = useState([]);
   const [cargando, setCargando] = useState(true);
   const voteSectionRef = useRef(null);
 
   useEffect(() => {
     const loadData = async () => {
-      const data = await getCategoriesWithCandidates();
-      setVotes(data);
-      setCargando(false);
+      try {
+        const data = await getCategoriesWithCandidates();
+        setVotes(data || []);
+      } catch (e) {
+        console.error("Error cargando votaciones:", e);
+        setVotes([]);
+      } finally {
+        setCargando(false);
+      }
     };
+
     loadData();
   }, []);
 
@@ -86,7 +100,9 @@ export default function Votes({ initialScroll = false }) {
           alt="Votaciones"
           className="absolute w-full h-full object-cover"
         />
+
         <div className="absolute inset-0 bg-black/60" />
+
         <div className="relative z-10 flex flex-col justify-center items-start h-full px-6 md:px-20 text-white">
           <div className="flex items-center gap-2 text-sm text-gray-200 mb-4">
             <FontAwesomeIcon icon={faHouse} className="text-gold" />
@@ -94,9 +110,11 @@ export default function Votes({ initialScroll = false }) {
             <span>/</span>
             <span className="text-white font-medium">{t.breadcrumb}</span>
           </div>
+
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-uppercase-cinzel mb-4">
             {t.title}
           </h1>
+
           <p className="text-xl md:text-2xl text-gray-200">{t.subtitle}</p>
         </div>
       </div>
