@@ -22,39 +22,30 @@ export default function TermsModal({ isOpen, onClose, onOpenMechanics, language 
           link: { label: "www.starthaistudio.com/ISTA2026", url: "https://www.starthaistudio.com/ISTA2026" },
           mechanics: true,
         },
+       
         {
-          title: "4. Reglas de votación",
-          subtitle: "(Para obtener la mención especial como fans)",
-          bullets: [
-            "Se permite un comentario por cuenta en cada post de los nominados.",
-            "Los comentarios deben ser respetuosos sin usar lenguaje ofensivo.",
-            "Compartir el post de los nominados para que más personas voten.",
-            "Los 'Me gusta' en el post del nominado también se contabilizarán.",
-          ],
-        },
-        {
-          title: "5. Plazo de votación",
-          text: "La votación estará abierta desde el 08 de abril hasta el 16 de mayo a las 11:59 horas (GMT+7).",
+          title: "4. Plazo de votación",
+          text: "La votación estará abierta desde el 30 abril al 17 mayo a las 11:59pm (GMT+7)",
           mechanics: true,
         },
         {
-          title: "6. Ganadores",
+          title: "5. Ganadores",
           text: "Los ganadores serán anunciados en nuestras redes sociales oficiales. Serán seleccionados según el número total de votos recibidos en cada categoría.",
         },
         {
-          title: "7. Premios",
+          title: "6. Premios",
           text: "Los ganadores de Idol Star Thai Awards 2026 recibirán un galardón virtual y un reconocimiento digital en nuestras redes sociales.",
         },
         {
-          title: "8. Responsabilidad",
+          title: "7. Responsabilidad",
           text: "Los organizadores de Idol Star Thai Awards 2026 no se responsabilizan por cualquier problema técnico o de conexión que pueda afectar la votación.",
         },
         {
-          title: "9. Cambios en los términos y condiciones",
+          title: "8. Cambios en los términos y condiciones",
           text: "Los organizadores de Idol Star Thai Awards 2026 se reservan el derecho de modificar o actualizar estos términos y condiciones en cualquier momento sin previo aviso.",
         },
         {
-          title: "10. Aceptación de los términos y condiciones",
+          title: "9. Aceptación de los términos y condiciones",
           text: "Al participar en Idol Star Thai Awards 2026, los usuarios aceptan estos términos y condiciones en su totalidad.",
         },
       ],
@@ -79,39 +70,29 @@ export default function TermsModal({ isOpen, onClose, onOpenMechanics, language 
           link: { label: "www.starthaistudio.com/ISTA2026", url: "https://www.starthaistudio.com/ISTA2026" },
           mechanics: true,
         },
-        {
-          title: "4. Voting Rules",
-          subtitle: "(To obtain the special fan mention)",
-          bullets: [
-            "One comment per account is allowed on each nominee's post.",
-            "Comments must be respectful without using offensive language.",
-            "Share the nominee's post so more people can vote.",
-            "'Likes' on the nominee's post will also be counted.",
-          ],
-        },
-        {
-          title: "5. Voting Period",
-          text: "Voting will be open from April 8 to May 16 at 11:59 pm (GMT+7).",
+             {
+          title: "4. Voting Period",
+          text: "Voting will be open from April 30 to May 17 at 11:59 pm (GMT+7).",
           mechanics: true,
         },
         {
-          title: "6. Winners",
+          title: "5. Winners",
           text: "Winners will be announced on our official social media. They will be selected based on the total number of votes received in each category.",
         },
         {
-          title: "7. Prizes",
+          title: "6. Prizes",
           text: "Winners of Idol Star Thai Awards 2026 will receive a virtual award and digital recognition on our social media.",
         },
         {
-          title: "8. Liability",
+          title: "7. Liability",
           text: "The organizers of Idol Star Thai Awards 2026 are not responsible for any technical or connection issues that may affect the voting.",
         },
         {
-          title: "9. Changes to Terms and Conditions",
+          title: "8. Changes to Terms and Conditions",
           text: "The organizers of Idol Star Thai Awards 2026 reserve the right to modify or update these terms and conditions at any time without prior notice.",
         },
         {
-          title: "10. Acceptance of Terms and Conditions",
+          title: "9. Acceptance of Terms and Conditions",
           text: "By participating in Idol Star Thai Awards 2026, users accept these terms and conditions in their entirety.",
         },
       ],
