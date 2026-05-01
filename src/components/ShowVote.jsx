@@ -1,23 +1,40 @@
 import { useState, useEffect, useRef } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight, faVoteYea } from "@fortawesome/free-solid-svg-icons";
-import votacionesData from "../data/votaciones";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../contexts/LanguageContext";
 import translations from "../translations";
+import { getCategoriesWithCandidates } from "../lib/api"; // ✅ Importar desde API
 
 export default function ShowVote() {
   const { language } = useLanguage();
   const t = translations[language].showVote;
 
-  const [votaciones, setVotaciones] = useState(votacionesData);
+  const [votaciones, setVotaciones] = useState([]); // ❌ Ya no usas votacionesData
   const [indexActivo, setIndexActivo] = useState(0);
   const [participanteIndex, setParticipanteIndex] = useState(0);
+  const [cargando, setCargando] = useState(true); // ✅ Estado de carga
   const intervalRef = useRef(null);
   const isChangingRef = useRef(false);
 
+  // ✅ Cargar datos desde Supabase
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        const data = await getCategoriesWithCandidates();
+        setVotaciones(data || []);
+      } catch (error) {
+        console.error("Error cargando votaciones:", error);
+        setVotaciones([]);
+      } finally {
+        setCargando(false);
+      }
+    };
+    loadData();
+  }, []);
+
   const votacionActual = votaciones[indexActivo];
-  const participantes = votacionActual?.participants || [];
+  const participantes = votacionActual?.candidates || []; // ✅ candidates, no participants
 
   const cambiarCategoria = (nuevoIndex) => {
     if (isChangingRef.current) return;
@@ -53,11 +70,22 @@ export default function ShowVote() {
     setParticipanteIndex(0);
   }, [indexActivo]);
 
+  // ✅ Mostrar mensaje de carga
+  if (cargando) {
+    return (
+      <section className="relative min-h-screen w-full overflow-hidden bg-black">
+        <div className="flex items-center justify-center min-h-screen">
+          <p className="text-white text-xl">Cargando votaciones...</p>
+        </div>
+      </section>
+    );
+  }
+
   if (!votaciones.length) return null;
 
   const titulo = language === 'es' ? votacionActual.title_es : votacionActual.title_en;
   const descripcion = language === 'es' ? votacionActual.description_es : votacionActual.description_en;
-  const imagenFondo = participantes[participanteIndex]?.image || votacionActual.imagenFondo;
+  const imagenFondo = participantes[participanteIndex]?.image || "/images/default-bg.jpg";
 
   return (
     <section className="relative min-h-screen w-full overflow-hidden">
@@ -66,7 +94,7 @@ export default function ShowVote() {
         className="absolute top-0 left-0 w-full h-full object-cover transition duration-700 -z-10"
         alt="Participante"
         onError={(e) => {
-          e.target.style.opacity = "0.5";
+          e.target.src = "/images/default-bg.jpg";
         }}
       />
       <div className="absolute inset-0 bg-black/60 -z-10" />
