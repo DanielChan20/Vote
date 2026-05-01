@@ -4,20 +4,34 @@ import { faArrowRight, faVoteYea } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../contexts/LanguageContext";
 import translations from "../translations";
-import { getCategoriesWithCandidates } from "../lib/api"; // ✅ Importar desde API
+import { getCategoriesWithCandidates } from "../lib/api";
+
+const CATEGORY_FOLDERS = {
+  11: "best-bl-couple",
+  12: "best-gl-couple",
+  4: "best-lakorn",
+  3: "best-ost",
+  1: "bl-series",
+  2: "gl-series",
+  5: "rising-artist",
+  10: "suspense-action",
+  6: "thai-group",
+  7: "thai-singer",
+  8: "thai-song",
+  9: "visual-production"
+};
 
 export default function ShowVote() {
   const { language } = useLanguage();
   const t = translations[language].showVote;
 
-  const [votaciones, setVotaciones] = useState([]); // ❌ Ya no usas votacionesData
+  const [votaciones, setVotaciones] = useState([]);
   const [indexActivo, setIndexActivo] = useState(0);
   const [participanteIndex, setParticipanteIndex] = useState(0);
-  const [cargando, setCargando] = useState(true); // ✅ Estado de carga
+  const [cargando, setCargando] = useState(true);
   const intervalRef = useRef(null);
   const isChangingRef = useRef(false);
 
-  // ✅ Cargar datos desde Supabase
   useEffect(() => {
     const loadData = async () => {
       try {
@@ -34,7 +48,17 @@ export default function ShowVote() {
   }, []);
 
   const votacionActual = votaciones[indexActivo];
-  const participantes = votacionActual?.candidates || []; // ✅ candidates, no participants
+  const participantes = votacionActual?.candidates || [];
+
+  // ✅ Función para obtener la ruta CORRECTA de la imagen
+  const getImageUrl = (categoryId, imageName) => {
+    if (!imageName) return "/images/default-bg.jpg";
+    
+    const folder = CATEGORY_FOLDERS[categoryId] || "bl-series";
+    // Si ya tiene la ruta completa, la devuelve; si no, la construye
+    if (imageName.startsWith("/images/")) return imageName;
+    return `/images/votaciones/${folder}/${encodeURIComponent(imageName)}`;
+  };
 
   const cambiarCategoria = (nuevoIndex) => {
     if (isChangingRef.current) return;
@@ -70,7 +94,6 @@ export default function ShowVote() {
     setParticipanteIndex(0);
   }, [indexActivo]);
 
-  // ✅ Mostrar mensaje de carga
   if (cargando) {
     return (
       <section className="relative min-h-screen w-full overflow-hidden bg-black">
@@ -85,7 +108,11 @@ export default function ShowVote() {
 
   const titulo = language === 'es' ? votacionActual.title_es : votacionActual.title_en;
   const descripcion = language === 'es' ? votacionActual.description_es : votacionActual.description_en;
-  const imagenFondo = participantes[participanteIndex]?.image || "/images/default-bg.jpg";
+  
+  const participanteActual = participantes[participanteIndex];
+  const imagenFondo = participanteActual 
+    ? getImageUrl(votacionActual.id, participanteActual.image)
+    : "/images/default-bg.jpg";
 
   return (
     <section className="relative min-h-screen w-full overflow-hidden">
