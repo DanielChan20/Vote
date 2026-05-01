@@ -43,11 +43,11 @@ export default function Navbar() {
 
       {/* Desktop */}
       <div className="hidden md:flex items-center gap-6 text-sm">
-        <Link to="/whatwedo" className={`transition duration-300 ${
-          isVotesPage ? "text-black hover:text-[#0E224A]" : "text-white hover:text-[#E6C77A]"
-        }`}>
-          {t.whatwedo}
-        </Link>
+        <Link to="/about" className={`transition duration-300 ${
+  isVotesPage ? "text-black hover:text-[#0E224A]" : "text-white hover:text-[#E6C77A]"
+}`}>
+  {t.about}
+</Link>
 
         <Link to="/contact" className={`transition duration-300 ${
           isVotesPage ? "text-black hover:text-[#0E224A]" : "text-white hover:text-[#E6C77A]"
@@ -68,11 +68,7 @@ export default function Navbar() {
           <FontAwesomeIcon icon={faVoteYea} />
         </button>
 
-        {/* Indicador votación abierta */}
-        <span className={`text-sm opacity-70 ${isVotesPage ? "text-black" : "text-white"}`}>
-          🟢 Votación abierta
-        </span>
-
+       
         {/* Idioma */}
         <div className="relative">
           <button
@@ -122,7 +118,7 @@ export default function Navbar() {
         } ${isVotesPage ? "bg-[#C9A24A]/95 text-black" : "bg-[#0E224A]/95 text-white"}`}
       >
         <ul className="flex flex-col gap-4 p-4">
-          <li><Link to="/whatwedo" onClick={toggleMenu}>{t.whatwedo}</Link></li>
+<li><Link to="/about" onClick={toggleMenu}>{t.about}</Link></li>
           <li><Link to="/contact" onClick={toggleMenu}>{t.contact}</Link></li>
 
           <li>
@@ -138,9 +134,7 @@ export default function Navbar() {
             </button>
           </li>
 
-          <li className={`text-sm opacity-70 text-center ${isVotesPage ? "text-black" : "text-white"}`}>
-            🟢 Votación abierta
-          </li>
+          
         </ul>
       </div>
     </nav>

@@ -52,7 +52,7 @@ const isVotesPage = location.pathname.startsWith("/votar") || location.pathname 
             </Link>
           </p>
 
-          <p>
+       {/*   <p>
             <Link
               to="/whatwedo"
               className={`transition-colors ${
@@ -63,7 +63,7 @@ const isVotesPage = location.pathname.startsWith("/votar") || location.pathname 
             >
               {nav.whatwedo}
             </Link>
-          </p>
+          </p>  */}
 
           <p>
             <Link
