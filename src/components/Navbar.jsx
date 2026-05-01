@@ -49,20 +49,6 @@ export default function Navbar() {
           {t.whatwedo}
         </Link>
 
-        <div className="hidden md:flex items-center gap-6 text-sm">
-          
-        { /* <Link to="/whatwedo" className={`transition duration-300 ${
-            isVotesPage ? "text-black hover:text-[#0E224A]" : "text-white hover:text-[#E6C77A]"
-          }`}>
-            {t.whatwedo}
-          </Link>*/}
-
-         {/* <Link to="/events" className={`transition duration-300 ${
-            isVotesPage ? "text-black hover:text-[#0E224A]" : "text-white hover:text-[#E6C77A]"
-          }`}>
-            {t.events}
-          </Link> */}
-
         <Link to="/contact" className={`transition duration-300 ${
           isVotesPage ? "text-black hover:text-[#0E224A]" : "text-white hover:text-[#E6C77A]"
         }`}>
@@ -137,8 +123,6 @@ export default function Navbar() {
       >
         <ul className="flex flex-col gap-4 p-4">
           <li><Link to="/whatwedo" onClick={toggleMenu}>{t.whatwedo}</Link></li>
-          <li><Link to="/events" onClick={toggleMenu}>{t.events}</Link></li>
-          <li><Link to="/about" onClick={toggleMenu}>{t.about}</Link></li>
           <li><Link to="/contact" onClick={toggleMenu}>{t.contact}</Link></li>
 
           <li>
