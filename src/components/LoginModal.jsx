@@ -4,6 +4,7 @@ import { faGoogle } from "@fortawesome/free-brands-svg-icons";
 import { faTimes } from "@fortawesome/free-solid-svg-icons";
 import { useLanguage } from "../contexts/LanguageContext";
 import translations from "../translations";
+import { loginUser, registerUser } from "../lib/api";
 
 export default function LoginModal({ isOpen, onClose }) {
   const { language } = useLanguage();
@@ -73,12 +74,41 @@ export default function LoginModal({ isOpen, onClose }) {
     if (!validate()) return;
 
     setIsLoading(true);
+
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      console.log(isLogin ? "Login con:" : "Registro con:", formData.email);
+      let result;
+
+      if (isLogin) {
+        result = await loginUser({
+          email: formData.email,
+          password: formData.password,
+        });
+      } else {
+        // ✅ Ahora pasa el name al registro
+        result = await registerUser({
+          email: formData.email,
+          password: formData.password,
+          name: formData.name,
+        });
+      }
+
+      if (!result) {
+        setErrors({
+          general: isLogin
+            ? "Correo o contraseña incorrectos"
+            : "Error al crear la cuenta. Intenta de nuevo.",
+        });
+        return;
+      }
+
+      if (!isLogin) {
+        setErrors({ success: "Cuenta creada. Revisa tu correo para confirmar." });
+        return;
+      }
+
       onClose();
     } catch (error) {
-      setErrors({ general: "Error en la autenticación" });
+      setErrors({ general: "Error inesperado. Intenta de nuevo." });
     } finally {
       setIsLoading(false);
     }
@@ -119,6 +149,7 @@ export default function LoginModal({ isOpen, onClose }) {
         </button>
 
         <div className="p-6 md:p-8 text-white">
+          {/* Tabs */}
           <div className="flex justify-center mb-6" role="tablist">
             <button
               role="tab"
@@ -128,7 +159,7 @@ export default function LoginModal({ isOpen, onClose }) {
                   ? "bg-[#E3B24C] text-black"
                   : "bg-black/30 text-gray-200 hover:bg-black/50"
               }`}
-              onClick={() => setIsLogin(true)}
+              onClick={() => { setIsLogin(true); setErrors({}); }}
             >
               {t.loginTab}
             </button>
@@ -140,19 +171,28 @@ export default function LoginModal({ isOpen, onClose }) {
                   ? "bg-[#E3B24C] text-black"
                   : "bg-black/30 text-gray-200 hover:bg-black/50"
               }`}
-              onClick={() => setIsLogin(false)}
+              onClick={() => { setIsLogin(false); setErrors({}); }}
             >
               {t.registerTab}
             </button>
           </div>
 
+          {/* Error general */}
           {errors.general && (
             <div className="mb-4 text-sm text-red-400 text-center bg-red-900/30 p-2 rounded-lg">
               {errors.general}
             </div>
           )}
 
+          {/* Mensaje de éxito en registro */}
+          {errors.success && (
+            <div className="mb-4 text-sm text-emerald-400 text-center bg-emerald-900/30 p-3 rounded-lg">
+              {errors.success}
+            </div>
+          )}
+
           <form onSubmit={handleSubmit} className="space-y-4">
+            {/* Nombre (solo registro) */}
             {!isLogin && (
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-gray-200 mb-1">
@@ -173,6 +213,8 @@ export default function LoginModal({ isOpen, onClose }) {
                 {errors.name && <p className="mt-1 text-xs text-red-400">{errors.name}</p>}
               </div>
             )}
+
+            {/* Email */}
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-gray-200 mb-1">
                 {t.emailLabel}
@@ -191,6 +233,8 @@ export default function LoginModal({ isOpen, onClose }) {
               />
               {errors.email && <p className="mt-1 text-xs text-red-400">{errors.email}</p>}
             </div>
+
+            {/* Password */}
             <div>
               <label htmlFor="password" className="block text-sm font-medium text-gray-200 mb-1">
                 {t.passwordLabel}
@@ -208,6 +252,8 @@ export default function LoginModal({ isOpen, onClose }) {
               />
               {errors.password && <p className="mt-1 text-xs text-red-400">{errors.password}</p>}
             </div>
+
+            {/* Confirmar password (solo registro) */}
             {!isLogin && (
               <div>
                 <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-200 mb-1">
@@ -235,10 +281,11 @@ export default function LoginModal({ isOpen, onClose }) {
               disabled={isLoading}
               className="w-full bg-[#8A6A2F] hover:bg-[#C99A3A] text-white font-medium py-2 px-4 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isLoading ? t.processing : (isLogin ? t.loginButton : t.registerButton)}
+              {isLoading ? t.processing : isLogin ? t.loginButton : t.registerButton}
             </button>
           </form>
 
+          {/* Divisor */}
           <div className="relative my-6">
             <div className="absolute inset-0 flex items-center">
               <div className="w-full border-t border-gray-600"></div>
@@ -248,6 +295,7 @@ export default function LoginModal({ isOpen, onClose }) {
             </div>
           </div>
 
+          {/* Google */}
           <button
             onClick={handleGoogleLogin}
             disabled={isLoading}
@@ -257,10 +305,11 @@ export default function LoginModal({ isOpen, onClose }) {
             {t.google}
           </button>
 
+          {/* Toggle login/registro */}
           <p className="text-center text-sm text-gray-300 mt-4">
             {isLogin ? t.noAccount : t.haveAccount}
             <button
-              onClick={() => setIsLogin(!isLogin)}
+              onClick={() => { setIsLogin(!isLogin); setErrors({}); }}
               className="text-gold hover:underline ml-1"
               disabled={isLoading}
             >

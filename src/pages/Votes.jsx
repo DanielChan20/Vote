@@ -6,10 +6,29 @@ import { getCategoriesWithCandidates } from "../lib/api";
 import { useLanguage } from "../contexts/LanguageContext";
 import translations from "../translations";
 
-const IMAGE_BASE = "/images/votaciones/bl-series/";
+// ✅ MAPA DE CARPETAS POR CATEGORÍA
+const CATEGORY_FOLDERS = {
+  1: "best-bl-couple",
+  2: "best-gl-couple",
+  3: "best-lakorn",
+  4: "best-ost",
+  1: "bl-series",
+  2: "gl-series",
+  7: "rising-artist",
+  8: "suspense-action",
+  9: "thai-group",
+  10: "thai-singer",
+  11: "thai-song",
+  12: "visual-production"
+};
 
 function VoteCard({ vote }) {
   const { language } = useLanguage();
+
+  // ✅ CARPETA DINÁMICA SEGÚN CATEGORÍA
+  const folder = CATEGORY_FOLDERS[vote.id] || "bl-series";
+  const IMAGE_BASE = `/images/votaciones/${folder}/`;
+
   const title = language === "es" ? vote.title_es : vote.title_en;
   const description = language === "es" ? vote.description_es : vote.description_en;
 
@@ -42,7 +61,12 @@ function VoteCard({ vote }) {
               className="w-36 sm:w-40 md:w-44 lg:w-48 aspect-[2/3] relative group overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-shadow block"
             >
               <img
-                src={participant.image ? IMAGE_BASE + participant.image : ""}
+                // ✅ FIX PARA ESPACIOS EN NOMBRES DE IMÁGENES
+                src={
+                  participant.image
+                    ? IMAGE_BASE + encodeURIComponent(participant.image)
+                    : ""
+                }
                 alt={participantName}
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
               />

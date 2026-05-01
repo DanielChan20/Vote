@@ -26,18 +26,12 @@ export async function getCategoriesWithCandidates() {
   return data;
 }
 
-// ✅ PASO 2.2 — Función para votar (CORREGIDA)
+// ✅ Función para votar
 export async function voteCandidate({ candidate_id, category_id, user_id }) {
   const { data, error } = await supabase
     .from("votes")
-    .insert([
-      {
-        candidate_id,
-        category_id,
-        user_id
-      }
-    ])
-    .select(); // 🔥 ESTA LÍNEA SOLUCIONA EL PROBLEMA
+    .insert([{ candidate_id, category_id, user_id }])
+    .select();
 
   if (error) {
     console.error("Error al votar:", error.message);
@@ -47,7 +41,7 @@ export async function voteCandidate({ candidate_id, category_id, user_id }) {
   return data;
 }
 
-// ✅ PASO 3.1 — Helper para generar/obtener user_id
+// ✅ Helper para generar/obtener user_id anónimo
 export function getUserId() {
   let userId = localStorage.getItem("user_id");
 
@@ -59,7 +53,7 @@ export function getUserId() {
   return userId;
 }
 
-// ✅ PASO 4 — Obtener votos de hoy POR CATEGORÍA
+// ✅ Obtener votos de hoy por categoría
 export async function getTodayVotesByCategory(user_id, category_id) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -68,7 +62,7 @@ export async function getTodayVotesByCategory(user_id, category_id) {
     .from("votes")
     .select("*")
     .eq("user_id", user_id)
-    .eq("category_id", category_id) // 🔥 CLAVE
+    .eq("category_id", category_id)
     .gte("created_at", today.toISOString());
 
   if (error) {
@@ -79,7 +73,7 @@ export async function getTodayVotesByCategory(user_id, category_id) {
   return data || [];
 }
 
-// ✅ PASO C.1 — Obtener conteo de votos por candidato
+// ✅ Obtener conteo de votos por candidato
 export async function getVotesCountByCategory(category_id) {
   const { data, error } = await supabase
     .from("votes")
@@ -91,9 +85,7 @@ export async function getVotesCountByCategory(category_id) {
     return {};
   }
 
-  // 🔥 Agrupar manualmente
   const counts = {};
-
   data.forEach(vote => {
     const cid = vote.candidate_id;
     counts[cid] = (counts[cid] || 0) + 1;
