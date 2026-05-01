@@ -11,14 +11,14 @@ const CATEGORY_FOLDERS = {
   1: "best-bl-couple",
   2: "best-gl-couple",
   3: "best-lakorn",
-  4: "best-ost",
+  3: "best-ost",
   1: "bl-series",
   2: "gl-series",
   7: "rising-artist",
   8: "suspense-action",
   9: "thai-group",
   10: "thai-singer",
-  11: "thai-song",
+  8: "thai-song",
   12: "visual-production"
 };
 
