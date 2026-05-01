@@ -12,6 +12,7 @@ import {
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import VoteModal from "../components/VoteModal";
+import { useLanguage } from "../contexts/LanguageContext";
 
 // ✅ MAPA DE CARPETAS POR CATEGORÍA (igual que Votes.jsx)
 const CATEGORY_FOLDERS = {
@@ -29,8 +30,59 @@ const CATEGORY_FOLDERS = {
   9: "visual-production"
 };
 
+// ✅ TRADUCCIONES DIRECTAS EN EL ARCHIVO
+const translations = {
+  es: {
+    loading: "Cargando...",
+    notFound: "Votación no encontrada",
+    home: "Home",
+    votes: "Votaciones",
+    finalPhase: "⭐ Fase Final — Top 5",
+    votesUsedToday: "Votos usados hoy:",
+    limitReached: "Límite alcanzado. Vuelve mañana.",
+    marquee: "VOTACIÓN ABIERTA • ¡PARTICIPA AHORA! •",
+    vote: "VOTAR",
+    limitReachedBtn: "LÍMITE ALCANZADO",
+    you: "Tú:",
+    voteSingular: "voto",
+    votePlural: "votos",
+    voteGivenSingular: "voto dado",
+    voteGivenPlural: "votos dados",
+    voteFor: "Votar por este candidato",
+    limitReachedTitle: "Límite de 3 votos alcanzado hoy",
+    errorVote: "Error al guardar el voto",
+    infoAllUsed: "Has usado todos tus votos de hoy en esta categoría. Vuelve mañana.",
+    infoPartial: "Has usado {count} de 3 votos hoy en esta categoría."
+  },
+  en: {
+    loading: "Loading...",
+    notFound: "Voting not found",
+    home: "Home",
+    votes: "Votes",
+    finalPhase: "⭐ Final Phase — Top 5",
+    votesUsedToday: "Votes used today:",
+    limitReached: "Limit reached. Come back tomorrow.",
+    marquee: "VOTING OPEN • PARTICIPATE NOW! •",
+    vote: "VOTE",
+    limitReachedBtn: "LIMIT REACHED",
+    you: "You:",
+    voteSingular: "vote",
+    votePlural: "votes",
+    voteGivenSingular: "vote given",
+    voteGivenPlural: "votes given",
+    voteFor: "Vote for this candidate",
+    limitReachedTitle: "Limit of 3 votes reached today",
+    errorVote: "Error saving vote",
+    infoAllUsed: "You have used all your votes for today in this category. Come back tomorrow.",
+    infoPartial: "You have used {count} of 3 votes today in this category."
+  }
+};
+
 export default function VotePage() {
   const { id } = useParams();
+  const { language } = useLanguage();
+  const t = translations[language]; // ✅ Traducciones según idioma
+
   const [votacion, setVotacion] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [votosActuales, setVotosActuales] = useState([]);
@@ -80,7 +132,7 @@ export default function VotePage() {
     const todayVotes = await getTodayVotesByCategory(userId, votacion.id);
 
     if (todayVotes.length >= 3) {
-      alert("Ya alcanzaste el límite de 3 votos en esta categoría hoy");
+      alert(t.limitReachedTitle);
       setModalOpen(false);
       return;
     }
@@ -92,7 +144,7 @@ export default function VotePage() {
     });
 
     if (!result) {
-      alert("Error al guardar el voto");
+      alert(t.errorVote);
       return;
     }
 
@@ -104,8 +156,8 @@ export default function VotePage() {
     setModalOpen(false);
   };
 
-  if (cargando) return <div className="text-center p-10 text-white">Cargando...</div>;
-  if (!votacion) return <div className="text-center p-10 text-white">Votación no encontrada</div>;
+  if (cargando) return <div className="text-center p-10 text-white">{t.loading}</div>;
+  if (!votacion) return <div className="text-center p-10 text-white">{t.notFound}</div>;
 
   const totalVotosHoy = votosActuales.length;
   const limiteAlcanzado = totalVotosHoy >= 3;
@@ -127,6 +179,10 @@ export default function VotePage() {
     ? candidatosOrdenados.slice(0, 5)
     : candidatosOrdenados;
 
+  // ✅ Obtener título y descripción según idioma
+  const titulo = language === 'es' ? votacion.title_es : votacion.title_en;
+  const descripcion = language === 'es' ? votacion.description_es : votacion.description_en;
+
   return (
     <>
       <section className="relative min-h-screen w-full overflow-hidden">
@@ -145,24 +201,24 @@ export default function VotePage() {
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-sm text-gray-200 mb-6">
             <FontAwesomeIcon icon={faHouse} className="text-gold" />
-            <Link to="/" className="hover:text-white">Home</Link>
+            <Link to="/" className="hover:text-white">{t.home}</Link>
             <span>/</span>
-            <Link to="/votes" className="hover:text-white">Votaciones</Link>
+            <Link to="/votes" className="hover:text-white">{t.votes}</Link>
             <span>/</span>
-            <span className="text-white font-medium">{votacion.title_es}</span>
+            <span className="text-white font-medium">{titulo}</span>
           </div>
 
           {/* Título y descripción */}
           <div className="max-w-3xl mb-10">
-            <h1 className="text-4xl md:text-6xl font-bold">{votacion.title_es}</h1>
-            <p className="mt-6 text-lg md:text-xl text-gray-200">{votacion.description_es}</p>
+            <h1 className="text-4xl md:text-6xl font-bold">{titulo}</h1>
+            <p className="mt-6 text-lg md:text-xl text-gray-200">{descripcion}</p>
           </div>
 
           {/* Badge fase final */}
           {isFinalPhase && (
             <div className="mb-6">
               <span className="bg-[#E3B24C] text-black text-sm font-bold px-4 py-2 rounded-full uppercase tracking-wide">
-                ⭐ Fase Final — Top 5
+                {t.finalPhase}
               </span>
             </div>
           )}
@@ -172,7 +228,7 @@ export default function VotePage() {
             <div className="bg-black/40 rounded-xl px-5 py-3 flex items-center gap-3">
               <FontAwesomeIcon icon={faCheck} className="text-[#E3B24C]" />
               <span className="text-white font-medium">
-                Votos usados hoy:{" "}
+                {t.votesUsedToday}{" "}
                 <span className={`font-bold ${limiteAlcanzado ? "text-red-400" : "text-[#E3B24C]"}`}>
                   {totalVotosHoy} / 3
                 </span>
@@ -180,7 +236,7 @@ export default function VotePage() {
             </div>
             {limiteAlcanzado && (
               <span className="text-red-400 text-sm font-medium">
-                Límite alcanzado. Vuelve mañana.
+                {t.limitReached}
               </span>
             )}
           </div>
@@ -189,8 +245,8 @@ export default function VotePage() {
           <div className="relative w-screen left-1/2 -ml-[50vw] bg-[#E3B24C] py-3 overflow-hidden my-6">
             <div className="max-w-screen-xl mx-auto px-6 md:px-20">
               <div className="marquee">
-                <span className="text-[#0A0A0A] font-semibold text-lg md:text-xl">
-                  VOTACIÓN ABIERTA • ¡PARTICIPA AHORA! • VOTACIÓN ABIERTA • ¡PARTICIPA AHORA! • VOTACIÓN ABIERTA • ¡PARTICIPA AHORA! •
+                <span className="text-[#0A0A0A] font-semibold text-lg md:text-xl whitespace-nowrap">
+                  {t.marquee} {t.marquee} {t.marquee}
                 </span>
               </div>
             </div>
@@ -205,19 +261,16 @@ export default function VotePage() {
                 ? ((votosGlobales / totalGlobalVotes) * 100).toFixed(1)
                 : 0;
 
+              const nombreCandidato = language === 'es' ? p.name_es : p.name_en;
+
               return (
                 <div
                   key={p.id}
                   className="w-64 sm:w-72 md:w-80 aspect-[2/3] relative group overflow-hidden rounded-2xl shadow-2xl hover:shadow-3xl transition-shadow"
                 >
                   <img
-                    // ✅ Misma lógica que Votes.jsx: carpeta dinámica + encodeURIComponent
-                    src={
-                      p.image
-                        ? IMAGE_BASE + encodeURIComponent(p.image)
-                        : ""
-                    }
-                    alt={p.name_es}
+                    src={p.image ? IMAGE_BASE + encodeURIComponent(p.image) : ""}
+                    alt={nombreCandidato}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors" />
@@ -231,13 +284,13 @@ export default function VotePage() {
                     )}
 
                     <h3 className="text-xl font-bold text-center mb-2 drop-shadow-lg">
-                      {p.name_es}
+                      {nombreCandidato}
                     </h3>
 
                     {/* Votos globales + barra */}
                     <div className="flex flex-col items-center mb-2">
                       <span className="text-sm font-semibold text-[#E3B24C]">
-                        {votosGlobales} {votosGlobales === 1 ? "voto" : "votos"}
+                        {votosGlobales} {votosGlobales === 1 ? t.voteSingular : t.votePlural}
                       </span>
                       <div className="w-full bg-black/40 rounded-full h-2 mt-1">
                         <div
@@ -251,7 +304,7 @@ export default function VotePage() {
                     {/* Votos del usuario en este candidato */}
                     {votosDeEste > 0 && (
                       <span className="text-xs text-emerald-300 text-center mb-2">
-                        Tú: {votosDeEste} {votosDeEste === 1 ? "voto dado" : "votos dados"}
+                        {t.you} {votosDeEste} {votosDeEste === 1 ? t.voteGivenSingular : t.voteGivenPlural}
                       </span>
                     )}
 
@@ -266,14 +319,14 @@ export default function VotePage() {
                           ? "bg-emerald-600 hover:bg-emerald-700 cursor-pointer"
                           : "bg-[#8A6A2F] hover:bg-[#C99A3A] cursor-pointer"
                       }`}
-                      title={limiteAlcanzado ? "Límite de 3 votos alcanzado hoy" : "Votar por este candidato"}
+                      title={limiteAlcanzado ? t.limitReachedTitle : t.voteFor}
                     >
                       {limiteAlcanzado ? (
-                        <><FontAwesomeIcon icon={faBan} /> LÍMITE ALCANZADO</>
+                        <><FontAwesomeIcon icon={faBan} /> {t.limitReachedBtn}</>
                       ) : votosDeEste > 0 ? (
-                        <><FontAwesomeIcon icon={faCheck} /> VOTAR ({votosDeEste})</>
+                        <><FontAwesomeIcon icon={faCheck} /> {t.vote} ({votosDeEste})</>
                       ) : (
-                        <>VOTAR <FontAwesomeIcon icon={faArrowRight} /></>
+                        <>{t.vote} <FontAwesomeIcon icon={faArrowRight} /></>
                       )}
                     </button>
 
@@ -287,8 +340,8 @@ export default function VotePage() {
           {totalVotosHoy > 0 && (
             <div className="mt-8 text-center text-gray-300 bg-black/40 py-3 px-4 rounded-lg max-w-md mx-auto">
               {limiteAlcanzado
-                ? "Has usado todos tus votos de hoy en esta categoría. Vuelve mañana."
-                : `Has usado ${totalVotosHoy} de 3 votos hoy en esta categoría.`}
+                ? t.infoAllUsed
+                : t.infoPartial.replace("{count}", totalVotosHoy)}
             </div>
           )}
 
@@ -299,7 +352,7 @@ export default function VotePage() {
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
         onConfirm={confirmarAccion}
-        participantName={participanteSeleccionado?.name_es || ""}
+        participantName={language === 'es' ? participanteSeleccionado?.name_es : participanteSeleccionado?.name_en || ""}
         isVoting={false}
       />
 
