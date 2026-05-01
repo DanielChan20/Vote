@@ -11,37 +11,43 @@ export default function About() {
 
   return (
     <div className="w-screen min-h-screen bg-gray-50 flex flex-col">
-      <div className="flex-1 overflow-auto px-4 md:px-10 lg:px-20 py-8 md:py-12">
+      <div className="flex-1 overflow-auto px-4 md:px-10 lg:px-16 py-12">
 
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-sm text-gray-500 mb-6">
+        <div className="flex flex-wrap items-center gap-2 text-sm text-gray-500 mb-6">
           <FontAwesomeIcon icon={faHouse} className="text-[#0E224A]" />
-          <Link to="/" className="hover:text-[#0E224A] transition">Home</Link>
+          <Link to="/" className="hover:text-[#0E224A] transition">
+            Home
+          </Link>
           <span>/</span>
-          <span className="text-gray-800 font-medium">{t.breadcrumb}</span>
+          <span className="text-gray-800 font-medium">
+            {t.breadcrumb}
+          </span>
         </div>
 
-        {/* Contenido principal */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center bg-white rounded-2xl shadow-xl p-6 md:p-10">
-          
+        {/* Contenedor central  */}
+        <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
+
           {/* Texto */}
-          <div className="flex flex-col justify-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6">
+          <div className="flex-1">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
               {t.title}
             </h2>
-            <p className="text-gray-600 mb-4 text-sm md:text-base">
+
+            <p className="text-gray-600 mb-6 text-sm md:text-base">
               {t.p1}
             </p>
           </div>
 
           {/* Imagen */}
-          <div className="flex justify-center md:justify-end">
+          <div className="flex-1 flex justify-center md:justify-end">
             <img
-              src="https://picsum.photos/500/500?thailand"
-              alt="Eventos en Tailandia"
-              className="rounded-xl shadow-lg w-full max-w-md object-cover"
+              src="/images/logo-star-thai-V04.png"
+              alt="Star Thai Studio Logo"
+              className="rounded-xl w-full max-w-sm"
             />
           </div>
+
         </div>
 
         {/* Línea */}

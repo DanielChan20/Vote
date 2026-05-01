@@ -92,10 +92,10 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Imagen */}
+          {/* Imagen - Logo-con-fondo.png */}
           <div className="flex-1 flex justify-center md:justify-end">
             <img
-              src="https://picsum.photos/400/400?contact"
+              src="/images/Logo-con-fondo.png"
               alt="Contacto"
               className="rounded-xl shadow-lg object-cover w-full max-w-sm"
             />
