@@ -13,7 +13,21 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import VoteModal from "../components/VoteModal";
 
-const IMAGE_BASE = "/images/votaciones/bl-series/";
+// ✅ MAPA DE CARPETAS POR CATEGORÍA (igual que Votes.jsx)
+const CATEGORY_FOLDERS = {
+  11: "best-bl-couple",
+  12: "best-gl-couple",
+  4: "best-lakorn",
+  3: "best-ost",
+  1: "bl-series",
+  2: "gl-series",
+  5: "rising-artist",
+  10: "suspense-action",
+  6: "thai-group",
+  7: "thai-singer",
+  8: "thai-song",
+  9: "visual-production"
+};
 
 export default function VotePage() {
   const { id } = useParams();
@@ -23,6 +37,10 @@ export default function VotePage() {
   const [voteCounts, setVoteCounts] = useState({});
   const [modalOpen, setModalOpen] = useState(false);
   const [participanteSeleccionado, setParticipanteSeleccionado] = useState(null);
+
+  // ✅ Carpeta dinámica según la categoría actual
+  const folder = CATEGORY_FOLDERS[parseInt(id)] || "bl-series";
+  const IMAGE_BASE = `/images/votaciones/${folder}/`;
 
   useEffect(() => {
     const loadData = async () => {
@@ -193,7 +211,12 @@ export default function VotePage() {
                   className="w-64 sm:w-72 md:w-80 aspect-[2/3] relative group overflow-hidden rounded-2xl shadow-2xl hover:shadow-3xl transition-shadow"
                 >
                   <img
-                    src={p.image ? IMAGE_BASE + p.image : ""}
+                    // ✅ Misma lógica que Votes.jsx: carpeta dinámica + encodeURIComponent
+                    src={
+                      p.image
+                        ? IMAGE_BASE + encodeURIComponent(p.image)
+                        : ""
+                    }
                     alt={p.name_es}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
