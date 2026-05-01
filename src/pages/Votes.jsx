@@ -8,18 +8,18 @@ import translations from "../translations";
 
 // ✅ MAPA DE CARPETAS POR CATEGORÍA
 const CATEGORY_FOLDERS = {
-  1: "best-bl-couple",
-  2: "best-gl-couple",
-  3: "best-lakorn",
+  11: "best-bl-couple",
+  12: "best-gl-couple",
+  4: "best-lakorn",
   3: "best-ost",
   1: "bl-series",
   2: "gl-series",
-  7: "rising-artist",
-  8: "suspense-action",
-  9: "thai-group",
-  10: "thai-singer",
+  5: "rising-artist",
+  10: "suspense-action",
+  6: "thai-group",
+  7: "thai-singer",
   8: "thai-song",
-  12: "visual-production"
+  9: "visual-production"
 };
 
 function VoteCard({ vote }) {
