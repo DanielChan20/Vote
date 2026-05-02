@@ -22,7 +22,7 @@ const CATEGORY_FOLDERS = {
   9: "visual-production"
 };
 
-// ✅ Función para obtener la URL de la imagen
+//  Función para obtener la URL de la imagen
 const getImageUrl = (categoryId, imageName) => {
   if (!imageName) return null;
   const folder = CATEGORY_FOLDERS[categoryId] || "bl-series";
@@ -103,14 +103,14 @@ export default function Votes({ initialScroll = false }) {
   const intervaloRef = useRef(null);
   const voteSectionRef = useRef(null);
 
-  // ✅ Cargar datos y extraer TODOS los candidatos de TODAS las categorías
+  //  Cargar datos y extraer TODOS los candidatos de TODAS las categorías
   useEffect(() => {
     const loadData = async () => {
       try {
         const data = await getCategoriesWithCandidates();
         setVotes(data || []);
         
-        // ✅ Extraer todos los candidatos de todas las categorías
+        //  Extraer todos los candidatos de todas las categorías
         const allCandidates = [];
         (data || []).forEach(category => {
           (category.candidates || []).forEach(candidate => {
@@ -126,7 +126,7 @@ export default function Votes({ initialScroll = false }) {
         
         setTodosLosCandidatos(allCandidates);
         
-        // ✅ Seleccionar una imagen aleatoria al inicio
+        //  Seleccionar una imagen aleatoria al inicio
         if (allCandidates.length > 0) {
           const randomIndex = Math.floor(Math.random() * allCandidates.length);
           const randomCandidate = allCandidates[randomIndex];
@@ -144,7 +144,7 @@ export default function Votes({ initialScroll = false }) {
     loadData();
   }, []);
 
-  // ✅ Cambiar imagen de fondo cada 5 segundos con candidatos ALEATORIOS
+  //  Cambiar imagen de fondo cada 5 segundos con candidatos ALEATORIOS
   useEffect(() => {
     if (todosLosCandidatos.length === 0) return;
 
