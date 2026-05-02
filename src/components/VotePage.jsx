@@ -5,7 +5,6 @@ import { faHouse, faArrowRight, faCheck, faBan } from "@fortawesome/free-solid-s
 import {
   getCategoriesWithCandidates,
   voteCandidate,
-  getTodayVotesByCategory,
   getVotesCountByCategory,
   getUserId
 } from "../lib/api";
@@ -14,7 +13,6 @@ import Footer from "../components/Footer";
 import VoteModal from "../components/VoteModal";
 import { useLanguage } from "../contexts/LanguageContext";
 
-// ✅ MAPA DE CARPETAS POR CATEGORÍA (igual que Votes.jsx)
 const CATEGORY_FOLDERS = {
   11: "best-bl-couple",
   12: "best-gl-couple",
@@ -30,7 +28,6 @@ const CATEGORY_FOLDERS = {
   9: "visual-production"
 };
 
-// ✅ TRADUCCIONES DIRECTAS EN EL ARCHIVO
 const translations = {
   es: {
     loading: "Cargando...",
@@ -38,8 +35,8 @@ const translations = {
     home: "Home",
     votes: "Votaciones",
     finalPhase: "⭐ Fase Final — Top 5",
-    votesUsedToday: "Votos usados hoy:",
-    limitReached: "Límite alcanzado. Vuelve mañana.",
+    votesUsedLastHour: "Votos usados en la última hora:",
+    limitReached: "Límite alcanzado. Espera un momento.",
     marquee: "VOTACIÓN ABIERTA • ¡PARTICIPA AHORA! •",
     vote: "VOTAR",
     limitReachedBtn: "LÍMITE ALCANZADO",
@@ -50,9 +47,10 @@ const translations = {
     voteGivenPlural: "votos dados",
     voteFor: "Votar por este candidato",
     limitReachedTitle: "Límite de 3 votos alcanzado hoy",
+    limitReachedHour: "Solo puedes votar 3 veces por hora en esta categoría",
     errorVote: "Error al guardar el voto",
-    infoAllUsed: "Has usado todos tus votos de hoy en esta categoría. Vuelve mañana.",
-    infoPartial: "Has usado {count} de 3 votos hoy en esta categoría."
+    infoAllUsed: "Has usado todos tus votos de esta hora en esta categoría. Vuelve en un momento.",
+    infoPartial: "Has usado {count} de 3 votos en la última hora en esta categoría."
   },
   en: {
     loading: "Loading...",
@@ -60,8 +58,8 @@ const translations = {
     home: "Home",
     votes: "Votes",
     finalPhase: "⭐ Final Phase — Top 5",
-    votesUsedToday: "Votes used today:",
-    limitReached: "Limit reached. Come back tomorrow.",
+    votesUsedLastHour: "Votes used in the last hour:",
+    limitReached: "Limit reached. Wait a moment.",
     marquee: "VOTING OPEN • PARTICIPATE NOW! •",
     vote: "VOTE",
     limitReachedBtn: "LIMIT REACHED",
@@ -72,16 +70,17 @@ const translations = {
     voteGivenPlural: "votes given",
     voteFor: "Vote for this candidate",
     limitReachedTitle: "Limit of 3 votes reached today",
+    limitReachedHour: "You can only vote 3 times per hour in this category",
     errorVote: "Error saving vote",
-    infoAllUsed: "You have used all your votes for today in this category. Come back tomorrow.",
-    infoPartial: "You have used {count} of 3 votes today in this category."
+    infoAllUsed: "You have used all your votes for this hour in this category. Come back in a moment.",
+    infoPartial: "You have used {count} of 3 votes in the last hour in this category."
   }
 };
 
 export default function VotePage() {
   const { id } = useParams();
   const { language } = useLanguage();
-  const t = translations[language]; // ✅ Traducciones según idioma
+  const t = translations[language];
 
   const [votacion, setVotacion] = useState(null);
   const [cargando, setCargando] = useState(true);
@@ -89,10 +88,26 @@ export default function VotePage() {
   const [voteCounts, setVoteCounts] = useState({});
   const [modalOpen, setModalOpen] = useState(false);
   const [participanteSeleccionado, setParticipanteSeleccionado] = useState(null);
+  const [limiteAlcanzado, setLimiteAlcanzado] = useState(false);
 
-  // ✅ Carpeta dinámica según la categoría actual
   const folder = CATEGORY_FOLDERS[parseInt(id)] || "bl-series";
   const IMAGE_BASE = `/images/votaciones/${folder}/`;
+
+  // ✅ Votos última hora desde api.js
+  const getVotesLastHour = async (user_id, category_id) => {
+    const { supabase } = await import("../lib/supabase");
+    const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000);
+
+    const { data, error } = await supabase
+      .from("votes")
+      .select("*")
+      .eq("user_id", user_id)
+      .eq("category_id", category_id)
+      .gte("created_at", oneHourAgo.toISOString());
+
+    if (error) return [];
+    return data || [];
+  };
 
   useEffect(() => {
     const loadData = async () => {
@@ -104,8 +119,10 @@ export default function VotePage() {
         if (encontrada) {
           const userId = getUserId();
 
-          const votosHoy = await getTodayVotesByCategory(userId, encontrada.id);
-          setVotosActuales(votosHoy.map(v => v.candidate_id));
+          // ✅ Votos última hora para UI
+          const votosHora = await getVotesLastHour(userId, encontrada.id);
+          setVotosActuales(votosHora.map(v => v.candidate_id));
+          setLimiteAlcanzado(votosHora.length >= 3);
 
           const counts = await getVotesCountByCategory(encontrada.id);
           setVoteCounts(counts);
@@ -126,16 +143,9 @@ export default function VotePage() {
     setModalOpen(true);
   };
 
+  // ✅ confirmarAccion — solo backend controla el límite
   const confirmarAccion = async () => {
     const userId = getUserId();
-
-    const todayVotes = await getTodayVotesByCategory(userId, votacion.id);
-
-    if (todayVotes.length >= 3) {
-      alert(t.limitReachedTitle);
-      setModalOpen(false);
-      return;
-    }
 
     const result = await voteCandidate({
       candidate_id: participanteSeleccionado.id,
@@ -143,12 +153,23 @@ export default function VotePage() {
       user_id: userId
     });
 
+    // ✅ Límite detectado desde el backend (RPC)
+    if (result?.limit) {
+      alert(t.limitReachedHour);
+      setLimiteAlcanzado(true);
+      setModalOpen(false);
+      return;
+    }
+
     if (!result) {
       alert(t.errorVote);
       return;
     }
 
-    setVotosActuales(prev => [...prev, participanteSeleccionado.id]);
+    // ✅ Actualizar votos locales
+    const nuevosVotos = [...votosActuales, participanteSeleccionado.id];
+    setVotosActuales(nuevosVotos);
+    setLimiteAlcanzado(nuevosVotos.length >= 3);
 
     const counts = await getVotesCountByCategory(votacion.id);
     setVoteCounts(counts);
@@ -159,8 +180,7 @@ export default function VotePage() {
   if (cargando) return <div className="text-center p-10 text-white">{t.loading}</div>;
   if (!votacion) return <div className="text-center p-10 text-white">{t.notFound}</div>;
 
-  const totalVotosHoy = votosActuales.length;
-  const limiteAlcanzado = totalVotosHoy >= 3;
+  const totalVotosHora = votosActuales.length;
   const totalGlobalVotes = Object.values(voteCounts).reduce((a, b) => a + b, 0);
 
   const candidatosOrdenados = [...(votacion.candidates || [])].sort((a, b) => {
@@ -179,9 +199,8 @@ export default function VotePage() {
     ? candidatosOrdenados.slice(0, 5)
     : candidatosOrdenados;
 
-  // ✅ Obtener título y descripción según idioma
-  const titulo = language === 'es' ? votacion.title_es : votacion.title_en;
-  const descripcion = language === 'es' ? votacion.description_es : votacion.description_en;
+  const titulo = language === "es" ? votacion.title_es : votacion.title_en;
+  const descripcion = language === "es" ? votacion.description_es : votacion.description_en;
 
   return (
     <>
@@ -223,14 +242,14 @@ export default function VotePage() {
             </div>
           )}
 
-          {/* Contador de votos */}
+          {/* Contador de votos — ahora por hora */}
           <div className="mb-6 flex items-center gap-3 flex-wrap">
             <div className="bg-black/40 rounded-xl px-5 py-3 flex items-center gap-3">
               <FontAwesomeIcon icon={faCheck} className="text-[#E3B24C]" />
               <span className="text-white font-medium">
-                {t.votesUsedToday}{" "}
+                {t.votesUsedLastHour}{" "}
                 <span className={`font-bold ${limiteAlcanzado ? "text-red-400" : "text-[#E3B24C]"}`}>
-                  {totalVotosHoy} / 3
+                  {totalVotosHora} / 3
                 </span>
               </span>
             </div>
@@ -261,7 +280,7 @@ export default function VotePage() {
                 ? ((votosGlobales / totalGlobalVotes) * 100).toFixed(1)
                 : 0;
 
-              const nombreCandidato = language === 'es' ? p.name_es : p.name_en;
+              const nombreCandidato = language === "es" ? p.name_es : p.name_en;
 
               return (
                 <div
@@ -319,7 +338,7 @@ export default function VotePage() {
                           ? "bg-emerald-600 hover:bg-emerald-700 cursor-pointer"
                           : "bg-[#8A6A2F] hover:bg-[#C99A3A] cursor-pointer"
                       }`}
-                      title={limiteAlcanzado ? t.limitReachedTitle : t.voteFor}
+                      title={limiteAlcanzado ? t.limitReachedHour : t.voteFor}
                     >
                       {limiteAlcanzado ? (
                         <><FontAwesomeIcon icon={faBan} /> {t.limitReachedBtn}</>
@@ -337,11 +356,11 @@ export default function VotePage() {
           </div>
 
           {/* Mensaje informativo */}
-          {totalVotosHoy > 0 && (
+          {totalVotosHora > 0 && (
             <div className="mt-8 text-center text-gray-300 bg-black/40 py-3 px-4 rounded-lg max-w-md mx-auto">
               {limiteAlcanzado
                 ? t.infoAllUsed
-                : t.infoPartial.replace("{count}", totalVotosHoy)}
+                : t.infoPartial.replace("{count}", totalVotosHora)}
             </div>
           )}
 
@@ -352,7 +371,7 @@ export default function VotePage() {
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
         onConfirm={confirmarAccion}
-        participantName={language === 'es' ? participanteSeleccionado?.name_es : participanteSeleccionado?.name_en || ""}
+        participantName={language === "es" ? participanteSeleccionado?.name_es : participanteSeleccionado?.name_en || ""}
         isVoting={false}
       />
 

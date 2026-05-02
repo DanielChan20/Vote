@@ -26,19 +26,24 @@ export async function getCategoriesWithCandidates() {
   return data;
 }
 
-// ✅ Función para votar
+// ✅ Función para votar usando RPC con límite en base de datos
 export async function voteCandidate({ candidate_id, category_id, user_id }) {
-  const { data, error } = await supabase
-    .from("votes")
-    .insert([{ candidate_id, category_id, user_id }])
-    .select();
+  const { error } = await supabase.rpc("vote_with_limit", {
+    p_candidate_id: candidate_id,
+    p_category_id: category_id,
+    p_user_id: user_id
+  });
 
   if (error) {
+    if (error.message.includes("LIMIT_REACHED")) {
+      return { limit: true };
+    }
+
     console.error("Error al votar:", error.message);
     return null;
   }
 
-  return data;
+  return { success: true };
 }
 
 // ✅ Helper para generar/obtener user_id anónimo
@@ -73,7 +78,7 @@ export async function getTodayVotesByCategory(user_id, category_id) {
   return data || [];
 }
 
-// ✅ Obtener conteo de votos por candidato (FIX SIN LÍMITE DE 1000)
+// ✅ Obtener conteo de votos por candidato (sin límite de 1000)
 export async function getVotesCountByCategory(category_id) {
   const { data, error } = await supabase
     .rpc("count_votes_by_category", { cat_id: category_id });
