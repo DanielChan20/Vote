@@ -193,7 +193,7 @@ export default function VotePage() {
   const endDate = new Date("2026-05-16T23:59:00");
   const twoWeeksBefore = new Date(endDate);
   twoWeeksBefore.setDate(endDate.getDate() - 14);
-  const isFinalPhase = now >= twoWeeksBefore;
+  const isFinalPhase = false;
 
   const candidatosMostrados = isFinalPhase
     ? candidatosOrdenados.slice(0, 5)

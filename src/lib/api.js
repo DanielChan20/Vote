@@ -28,19 +28,19 @@ export async function getCategoriesWithCandidates() {
 
 // ✅ Función para votar usando RPC con límite en base de datos
 export async function voteCandidate({ candidate_id, category_id, user_id }) {
-  const { error } = await supabase.rpc("vote_with_limit", {
+  const { data, error } = await supabase.rpc("vote_with_limit", {
     p_candidate_id: candidate_id,
     p_category_id: category_id,
     p_user_id: user_id
   });
 
   if (error) {
-    if (error.message.includes("LIMIT_REACHED")) {
-      return { limit: true };
-    }
-
     console.error("Error al votar:", error.message);
     return null;
+  }
+
+  if (data?.error === "LIMIT_REACHED") {
+    return { limit: true };
   }
 
   return { success: true };
