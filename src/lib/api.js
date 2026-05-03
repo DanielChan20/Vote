@@ -43,6 +43,11 @@ export async function voteCandidate({ candidate_id, category_id, user_id }) {
     return { limit: true };
   }
 
+  // ✅ NUEVO: límite por IP
+  if (data?.error === "LIMIT_REACHED_IP") {
+    return { limit_ip: true };
+  }
+
   return { success: true };
 }
 
