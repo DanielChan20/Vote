@@ -40,6 +40,10 @@ const translations = {
     marquee: "VOTACIÓN ABIERTA • ¡PARTICIPA AHORA! •",
     vote: "VOTAR",
     limitReachedBtn: "LÍMITE ALCANZADO",
+    eliminated: "ELIMINADO",
+    eliminatedSection: "Eliminados",
+    eliminatedDesc: "Estos candidatos ya no pueden recibir votos.",
+    finalistsSection: "TOP 5 FINALISTAS",
     you: "Tú:",
     voteSingular: "voto",
     votePlural: "votos",
@@ -64,6 +68,10 @@ const translations = {
     marquee: "VOTING OPEN • PARTICIPATE NOW! •",
     vote: "VOTE",
     limitReachedBtn: "LIMIT REACHED",
+    eliminated: "ELIMINATED",
+    eliminatedSection: "Eliminated",
+    eliminatedDesc: "These candidates can no longer receive votes.",
+    finalistsSection: "TOP 5 FINALISTS",
     you: "You:",
     voteSingular: "vote",
     votePlural: "votes",
@@ -152,17 +160,10 @@ export default function VotePage() {
       user_id: userId
     });
 
-    // ✅ Límite por usuario (hora)
+    // ✅ limit ahora cubre tanto LIMIT_REACHED como LIMIT_REACHED_IP
     if (result?.limit) {
       alert(t.limitReachedHour);
       setLimiteAlcanzado(true);
-      setModalOpen(false);
-      return;
-    }
-
-    // ✅ NUEVO: Límite por IP
-    if (result?.limit_ip) {
-      alert(t.limitReachedIp);
       setModalOpen(false);
       return;
     }
@@ -194,15 +195,8 @@ export default function VotePage() {
     return votosB - votosA;
   });
 
-  const now = new Date();
-  const endDate = new Date("2026-05-16T23:59:00");
-  const twoWeeksBefore = new Date(endDate);
-  twoWeeksBefore.setDate(endDate.getDate() - 14);
-  const isFinalPhase = false;
-
-  const candidatosMostrados = isFinalPhase
-    ? candidatosOrdenados.slice(0, 5)
-    : candidatosOrdenados;
+  const finalistas = candidatosOrdenados.filter(c => c.is_finalist);
+  const eliminados = candidatosOrdenados.filter(c => !c.is_finalist);
 
   const titulo = language === "es" ? votacion.title_es : votacion.title_en;
   const descripcion = language === "es" ? votacion.description_es : votacion.description_en;
@@ -238,15 +232,6 @@ export default function VotePage() {
             <p className="mt-6 text-lg md:text-xl text-gray-200">{descripcion}</p>
           </div>
 
-          {/* Badge fase final */}
-          {isFinalPhase && (
-            <div className="mb-6">
-              <span className="bg-[#E3B24C] text-black text-sm font-bold px-4 py-2 rounded-full uppercase tracking-wide">
-                {t.finalPhase}
-              </span>
-            </div>
-          )}
-
           {/* Contador de votos */}
           <div className="mb-6 flex items-center gap-3 flex-wrap">
             <div className="bg-black/40 rounded-xl px-5 py-3 flex items-center gap-3">
@@ -276,21 +261,31 @@ export default function VotePage() {
             </div>
           </div>
 
-          {/* Grid de candidatos */}
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 justify-items-center">
-            {candidatosMostrados.map((p, idx) => {
+          {/* ========================= */}
+          {/* ⭐ TOP 5 FINALISTAS */}
+          {/* ========================= */}
+          <div className="mt-12 mb-8 text-center">
+            <h2 className="text-4xl md:text-6xl font-extrabold text-[#E3B24C] tracking-wide uppercase drop-shadow-lg">
+              {t.finalistsSection}
+            </h2>
+            <p className="text-gray-300 mt-3 text-lg">
+              {t.finalPhase}
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8 justify-items-center">
+            {finalistas.map((p, idx) => {
               const votosDeEste = votosActuales.filter(cid => cid === p.id).length;
               const votosGlobales = voteCounts[p.id] || 0;
               const porcentaje = totalGlobalVotes > 0
                 ? ((votosGlobales / totalGlobalVotes) * 100).toFixed(1)
                 : 0;
-
               const nombreCandidato = language === "es" ? p.name_es : p.name_en;
 
               return (
                 <div
                   key={p.id}
-                  className="w-64 sm:w-72 md:w-80 aspect-[2/3] relative group overflow-hidden rounded-2xl shadow-2xl hover:shadow-3xl transition-shadow"
+                  className="w-64 sm:w-72 md:w-80 aspect-[2/3] relative group overflow-hidden rounded-2xl shadow-2xl border-2 border-[#E3B24C] hover:scale-105 transition-all duration-300"
                 >
                   <img
                     src={p.image ? IMAGE_BASE + encodeURIComponent(p.image) : ""}
@@ -299,19 +294,15 @@ export default function VotePage() {
                   />
                   <div className="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors" />
 
+                  <div className="absolute top-3 left-3 bg-[#E3B24C] text-black font-bold px-3 py-1 rounded-full text-sm shadow-lg">
+                    #{idx + 1}
+                  </div>
+
                   <div className="absolute inset-0 flex flex-col justify-end p-6 text-white">
-
-                    {isFinalPhase && (
-                      <span className="text-xs text-yellow-400 text-center mb-1 font-bold">
-                        #{idx + 1}
-                      </span>
-                    )}
-
                     <h3 className="text-xl font-bold text-center mb-2 drop-shadow-lg">
                       {nombreCandidato}
                     </h3>
 
-                    {/* Votos globales + barra */}
                     <div className="flex flex-col items-center mb-2">
                       <span className="text-sm font-semibold text-[#E3B24C]">
                         {votosGlobales} {votosGlobales === 1 ? t.voteSingular : t.votePlural}
@@ -325,16 +316,15 @@ export default function VotePage() {
                       <span className="text-xs text-gray-300 mt-1">{porcentaje}%</span>
                     </div>
 
-                    {/* Votos del usuario en este candidato */}
                     {votosDeEste > 0 && (
                       <span className="text-xs text-emerald-300 text-center mb-2">
-                        {t.you} {votosDeEste} {votosDeEste === 1 ? t.voteGivenSingular : t.voteGivenPlural}
+                        {t.you} {votosDeEste}{" "}
+                        {votosDeEste === 1 ? t.voteGivenSingular : t.voteGivenPlural}
                       </span>
                     )}
 
-                    {/* Botón */}
                     <button
-                      onClick={() => abrirModalVotar(p)}
+                      onClick={() => { if (!limiteAlcanzado) abrirModalVotar(p); }}
                       disabled={limiteAlcanzado}
                       className={`w-full rounded-xl py-3 flex gap-2 items-center justify-center transition font-semibold ${
                         limiteAlcanzado
@@ -343,7 +333,6 @@ export default function VotePage() {
                           ? "bg-emerald-600 hover:bg-emerald-700 cursor-pointer"
                           : "bg-[#8A6A2F] hover:bg-[#C99A3A] cursor-pointer"
                       }`}
-                      title={limiteAlcanzado ? t.limitReachedHour : t.voteFor}
                     >
                       {limiteAlcanzado ? (
                         <><FontAwesomeIcon icon={faBan} /> {t.limitReachedBtn}</>
@@ -353,12 +342,77 @@ export default function VotePage() {
                         <>{t.vote} <FontAwesomeIcon icon={faArrowRight} /></>
                       )}
                     </button>
-
                   </div>
                 </div>
               );
             })}
           </div>
+
+          {/* ========================= */}
+          {/* ❌ ELIMINADOS */}
+          {/* ========================= */}
+          {eliminados.length > 0 && (
+            <>
+              <div className="mt-24 mb-8 text-center">
+                <h2 className="text-3xl md:text-5xl font-bold text-red-500 uppercase tracking-wide">
+                  {t.eliminatedSection}
+                </h2>
+                <p className="text-gray-400 mt-3">
+                  {t.eliminatedDesc}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 justify-items-center opacity-80">
+                {eliminados.map((p) => {
+                  const votosGlobales = voteCounts[p.id] || 0;
+                  const porcentaje = totalGlobalVotes > 0
+                    ? ((votosGlobales / totalGlobalVotes) * 100).toFixed(1)
+                    : 0;
+                  const nombreCandidato = language === "es" ? p.name_es : p.name_en;
+
+                  return (
+                    <div
+                      key={p.id}
+                      className="w-64 sm:w-72 md:w-80 aspect-[2/3] relative overflow-hidden rounded-2xl shadow-2xl grayscale"
+                    >
+                      <img
+                        src={p.image ? IMAGE_BASE + encodeURIComponent(p.image) : ""}
+                        alt={nombreCandidato}
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-black/75" />
+
+                      <div className="absolute top-4 right-4 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                        {t.eliminated}
+                      </div>
+
+                      <div className="absolute inset-0 flex flex-col justify-end p-6 text-white">
+                        <h3 className="text-xl font-bold text-center mb-2">
+                          {nombreCandidato}
+                        </h3>
+
+                        <div className="flex flex-col items-center mb-4">
+                          <span className="text-sm font-semibold text-gray-300">
+                            {votosGlobales} {votosGlobales === 1 ? t.voteSingular : t.votePlural}
+                          </span>
+                          <span className="text-xs text-gray-400 mt-1">
+                            {porcentaje}%
+                          </span>
+                        </div>
+
+                        <button
+                          disabled
+                          className="w-full rounded-xl py-3 bg-red-900 opacity-60 cursor-not-allowed font-semibold"
+                        >
+                          {t.eliminated}
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
 
           {/* Mensaje informativo */}
           {totalVotosHora > 0 && (

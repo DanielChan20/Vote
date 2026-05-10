@@ -14,7 +14,8 @@ export async function getCategoriesWithCandidates() {
         name_es,
         name_en,
         image,
-        category_id
+        category_id,
+        is_finalist
       )
     `);
 
@@ -39,13 +40,9 @@ export async function voteCandidate({ candidate_id, category_id, user_id }) {
     return null;
   }
 
-  if (data?.error === "LIMIT_REACHED") {
-    return { limit: true };
-  }
-
-  // ✅ NUEVO: límite por IP
+  // ✅ Límite diario alcanzado
   if (data?.error === "LIMIT_REACHED_IP") {
-    return { limit_ip: true };
+    return { limit: true };
   }
 
   return { success: true };
