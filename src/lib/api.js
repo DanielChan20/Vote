@@ -83,10 +83,14 @@ export async function getTodayVotesByCategory(user_id, category_id) {
   return data || [];
 }
 
-// ✅ Obtener conteo de votos por candidato (sin límite de 1000)
+// ✅ Obtener conteo de votos por candidato (con logs + FIX)
 export async function getVotesCountByCategory(category_id) {
   const { data, error } = await supabase
     .rpc("count_votes_by_category", { cat_id: category_id });
+
+  // 👇 DEBUG
+  console.log("DATA:", data);
+  console.log("ERROR:", error);
 
   if (error) {
     console.error("Error obteniendo conteo:", error);
@@ -96,8 +100,12 @@ export async function getVotesCountByCategory(category_id) {
   const counts = {};
 
   data.forEach(row => {
-    counts[row.candidate_id] = Number(row.total);
+    // ✅ FIX IMPORTANTE
+    counts[Number(row.candidate_id)] = Number(row.total);
   });
+
+  // 👇 DEBUG EXTRA
+  console.log("COUNTS:", counts);
 
   return counts;
 }
