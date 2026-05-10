@@ -34,7 +34,7 @@ const translations = {
     notFound: "Votación no encontrada",
     home: "Home",
     votes: "Votaciones",
-    finalPhase: "⭐ Fase Final — Top 5",
+    finalPhase: "FASE FINAL - TOP 5",
     votesUsedLastHour: "Votos usados en la última hora:",
     limitReached: "Límite alcanzado. Espera un momento.",
     marquee: "VOTACIÓN ABIERTA • ¡PARTICIPA AHORA! •",
@@ -62,7 +62,7 @@ const translations = {
     notFound: "Voting not found",
     home: "Home",
     votes: "Votes",
-    finalPhase: "⭐ Final Phase — Top 5",
+    finalPhase: "FINAL PHASE - TOP 5",
     votesUsedLastHour: "Votes used in the last hour:",
     limitReached: "Limit reached. Wait a moment.",
     marquee: "VOTING OPEN • PARTICIPATE NOW! •",
@@ -160,7 +160,6 @@ export default function VotePage() {
       user_id: userId
     });
 
-    // ✅ limit ahora cubre tanto LIMIT_REACHED como LIMIT_REACHED_IP
     if (result?.limit) {
       alert(t.limitReachedHour);
       setLimiteAlcanzado(true);
@@ -262,7 +261,7 @@ export default function VotePage() {
           </div>
 
           {/* ========================= */}
-          {/* ⭐ TOP 5 FINALISTAS */}
+          {/*  TOP 5 FINALISTAS */}
           {/* ========================= */}
           <div className="mt-12 mb-8 text-center">
             <h2 className="text-4xl md:text-6xl font-extrabold text-[#E3B24C] tracking-wide uppercase drop-shadow-lg">
@@ -303,18 +302,19 @@ export default function VotePage() {
                       {nombreCandidato}
                     </h3>
 
-                    <div className="flex flex-col items-center mb-2">
-                      <span className="text-sm font-semibold text-[#E3B24C]">
-                        {votosGlobales} {votosGlobales === 1 ? t.voteSingular : t.votePlural}
-                      </span>
-                      <div className="w-full bg-black/40 rounded-full h-2 mt-1">
-                        <div
-                          className="bg-[#E3B24C] h-2 rounded-full transition-all duration-500"
-                          style={{ width: `${porcentaje}%` }}
-                        />
-                      </div>
-                      <span className="text-xs text-gray-300 mt-1">{porcentaje}%</span>
-                    </div>
+                   <div className="flex flex-col items-center mb-2">
+  {/* Porcentaje arriba */}
+  <span className="text-xl font-bold text-[#E3B24C] drop-shadow-md">
+    {porcentaje}%
+  </span>
+  {/* Barrita de progreso */}
+  <div className="w-full bg-black/40 rounded-full h-2 mt-2">
+    <div
+      className="bg-[#E3B24C] h-2 rounded-full transition-all duration-500"
+      style={{ width: `${porcentaje}%` }}
+    />
+  </div>
+</div>
 
                     {votosDeEste > 0 && (
                       <span className="text-xs text-emerald-300 text-center mb-2">
@@ -392,12 +392,9 @@ export default function VotePage() {
                         </h3>
 
                         <div className="flex flex-col items-center mb-4">
-                          <span className="text-sm font-semibold text-gray-300">
-                            {votosGlobales} {votosGlobales === 1 ? t.voteSingular : t.votePlural}
-                          </span>
-                          <span className="text-xs text-gray-400 mt-1">
-                            {porcentaje}%
-                          </span>
+                        <span className="text-sm font-semibold text-gray-400">
+                         {porcentaje}%
+                         </span>
                         </div>
 
                         <button
