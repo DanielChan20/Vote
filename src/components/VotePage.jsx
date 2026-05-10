@@ -40,9 +40,8 @@ votesUsedLastDay: "Votos usados hoy:",
     marquee: "VOTACIÓN ABIERTA • ¡PARTICIPA AHORA! •",
     vote: "VOTAR",
     limitReachedBtn: "LÍMITE ALCANZADO",
-    eliminated: "ELIMINADO",
-    eliminatedSection: "Eliminados",
-    eliminatedDesc: "Estos candidatos ya no pueden recibir votos.",
+    eliminated: "YA NO PUEDE RECIBIR VOTOS",
+    eliminatedSection: "Estos candidatos ya no pueden recibir votos",
     finalistsSection: "TOP 5 FINALISTAS",
     you: "Tú:",
     voteSingular: "voto",
@@ -68,9 +67,8 @@ votesUsedLastDay: "Votes used today:",
     marquee: "VOTING OPEN • PARTICIPATE NOW! •",
     vote: "VOTE",
     limitReachedBtn: "LIMIT REACHED",
-    eliminated: "ELIMINATED",
-    eliminatedSection: "Eliminated",
-    eliminatedDesc: "These candidates can no longer receive votes.",
+    eliminated: "VOTING IS CLOSED",
+    eliminatedSection: "These candidates can no longer receive votes",
     finalistsSection: "TOP 5 FINALISTS",
     you: "You:",
     voteSingular: "vote",
@@ -293,9 +291,7 @@ const totalVotosDia = votosActuales.length;
                   />
                   <div className="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors" />
 
-                  <div className="absolute top-3 left-3 bg-[#E3B24C] text-black font-bold px-3 py-1 rounded-full text-sm shadow-lg">
-                    #{idx + 1}
-                  </div>
+                  
 
                   <div className="absolute inset-0 flex flex-col justify-end p-6 text-white">
                     <h3 className="text-xl font-bold text-center mb-2 drop-shadow-lg">
@@ -349,17 +345,15 @@ const totalVotosDia = votosActuales.length;
           </div>
 
           {/* ========================= */}
-          {/* ❌ ELIMINADOS */}
+          {/*  ELIMINADOS */}
           {/* ========================= */}
           {eliminados.length > 0 && (
             <>
               <div className="mt-24 mb-8 text-center">
-                <h2 className="text-3xl md:text-5xl font-bold text-red-500 uppercase tracking-wide">
+                <h2 className="text-3xl md:text-4xl font-bold text-red-500 uppercase tracking-wide">
                   {t.eliminatedSection}
                 </h2>
-                <p className="text-gray-400 mt-3">
-                  {t.eliminatedDesc}
-                </p>
+                
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 justify-items-center opacity-80">
@@ -382,10 +376,7 @@ const totalVotosDia = votosActuales.length;
                       />
                       <div className="absolute inset-0 bg-black/75" />
 
-                      <div className="absolute top-4 right-4 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full">
-                        {t.eliminated}
-                      </div>
-
+                    
                       <div className="absolute inset-0 flex flex-col justify-end p-6 text-white">
                         <h3 className="text-xl font-bold text-center mb-2">
                           {nombreCandidato}
