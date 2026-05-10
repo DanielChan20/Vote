@@ -14,7 +14,8 @@ export async function getCategoriesWithCandidates() {
         name_es,
         name_en,
         image,
-        category_id
+        category_id,
+        is_finalist
       )
     `);
 
@@ -34,20 +35,27 @@ export async function voteCandidate({ candidate_id, category_id, user_id }) {
     p_user_id: user_id
   });
 
+console.log("RPC DATA:", data);
+console.log("RPC ERROR:", error);
+
+  // ❌ Error RPC
   if (error) {
-    console.error("Error al votar:", error.message);
+    console.error("Error RPC:", error);
     return null;
   }
 
-  if (data?.error === "LIMIT_REACHED") {
-    return { limit: true };
+  // ❌ Error devuelto desde PostgreSQL
+  if (data?.error) {
+    console.error("Error SQL:", data.error);
+
+    if (data.error === "LIMIT_REACHED_IP") {
+      return { limit: true };
+    }
+
+    return null;
   }
 
-  // ✅ NUEVO: límite por IP
-  if (data?.error === "LIMIT_REACHED_IP") {
-    return { limit_ip: true };
-  }
-
+  // ✅ Éxito real
   return { success: true };
 }
 
