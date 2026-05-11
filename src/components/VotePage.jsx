@@ -45,7 +45,7 @@ const translations = {
     finalistsSection: "TOP 5 FINALISTAS",
     you: "Tú:",
     voteSingular: "voto",
-    votePlural: "voto",
+    votePlural: "votos",
     voteGivenSingular: "voto dado",
     voteGivenPlural: "votos dados",
     voteFor: "Votar por este candidato",

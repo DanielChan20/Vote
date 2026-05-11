@@ -85,10 +85,6 @@ export async function getVotesCountByCategory(category_id) {
   const { data, error } = await supabase
     .rpc("count_votes_by_category", { cat_id: category_id });
 
-  // 👇 DEBUG
-  console.log("DATA:", data);
-  console.log("ERROR:", error);
-
   if (error) {
     console.error("Error obteniendo conteo:", error);
     return {};
