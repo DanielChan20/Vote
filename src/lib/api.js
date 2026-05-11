@@ -35,27 +35,16 @@ export async function voteCandidate({ candidate_id, category_id, user_id }) {
     p_user_id: user_id
   });
 
-console.log("RPC DATA:", data);
-console.log("RPC ERROR:", error);
-
-  // ❌ Error RPC
   if (error) {
-    console.error("Error RPC:", error);
+    console.error("Error al votar:", error.message);
     return null;
   }
 
-  // ❌ Error devuelto desde PostgreSQL
-  if (data?.error) {
-    console.error("Error SQL:", data.error);
-
-    if (data.error === "LIMIT_REACHED_IP") {
-      return { limit: true };
-    }
-
-    return null;
+  // ✅ Límite diario alcanzado
+  if (data?.error === "LIMIT_REACHED_IP") {
+    return { limit: true };
   }
 
-  // ✅ Éxito real
   return { success: true };
 }
 
@@ -91,7 +80,7 @@ export async function getTodayVotesByCategory(user_id, category_id) {
   return data || [];
 }
 
-// ✅ Obtener conteo de votos por candidato (con logs + FIX)
+// ✅ Obtener conteo de votos por candidato (sin límite de 1000)
 export async function getVotesCountByCategory(category_id) {
   const { data, error } = await supabase
     .rpc("count_votes_by_category", { cat_id: category_id });
@@ -108,12 +97,8 @@ export async function getVotesCountByCategory(category_id) {
   const counts = {};
 
   data.forEach(row => {
-    // ✅ FIX IMPORTANTE
-    counts[Number(row.candidate_id)] = Number(row.total);
+    counts[row.candidate_id] = Number(row.total);
   });
-
-  // 👇 DEBUG EXTRA
-  console.log("COUNTS:", counts);
 
   return counts;
 }

@@ -35,7 +35,7 @@ const translations = {
     home: "Home",
     votes: "Votaciones",
     finalPhase: "FASE FINAL - TOP 5",
-votesUsedLastDay: "Votos usados hoy:",
+    votesUsedLastDay: "Votos usados hoy:",
     limitReached: "Límite alcanzado.",
     marquee: "VOTACIÓN ABIERTA • ¡PARTICIPA AHORA! •",
     vote: "VOTAR",
@@ -50,11 +50,11 @@ votesUsedLastDay: "Votos usados hoy:",
     voteGivenPlural: "votos dados",
     voteFor: "Votar por este candidato",
     limitReachedTitle: "Límite de 3 votos alcanzado hoy",
-limitReachedDay: "Solo puedes votar 3 veces por día en esta categoría",
+    limitReachedDay: "Solo puedes votar 3 veces por día en esta categoría",
     limitReachedIp: "Demasiados votos desde esta red. Intenta más tarde.",
     errorVote: "Error al guardar el voto",
-infoAllUsed: "Has usado todos tus votos de hoy en esta categoría. Vuelve mañana.",
-infoPartial: "Has usado {count} de 3 votos hoy."
+    infoAllUsed: "Has usado todos tus votos de hoy en esta categoría. Vuelve mañana.",
+    infoPartial: "Has usado {count} de 3 votos hoy."
   },
   en: {
     loading: "Loading...",
@@ -62,7 +62,7 @@ infoPartial: "Has usado {count} de 3 votos hoy."
     home: "Home",
     votes: "Votes",
     finalPhase: "FINAL PHASE - TOP 5",
-votesUsedLastDay: "Votes used today:",
+    votesUsedLastDay: "Votes used today:",
     limitReached: "Limit reached.",
     marquee: "VOTING OPEN • PARTICIPATE NOW! •",
     vote: "VOTE",
@@ -77,11 +77,11 @@ votesUsedLastDay: "Votes used today:",
     voteGivenPlural: "votes given",
     voteFor: "Vote for this candidate",
     limitReachedTitle: "Limit of 3 votes reached today",
-limitReachedDay: "You can only vote 3 times per day in this category",
+    limitReachedDay: "You can only vote 3 times per day in this category",
     limitReachedIp: "Too many votes from this network. Please try again later.",
     errorVote: "Error saving vote",
-infoAllUsed: "You have used all your votes for today in this category. Come back tomorrow.",
-infoPartial: "You have used {count} of 3 votes today in this category."
+    infoAllUsed: "You have used all your votes for today in this category. Come back tomorrow.",
+    infoPartial: "You have used {count} of 3 votes today in this category."
   }
 };
 
@@ -101,20 +101,20 @@ export default function VotePage() {
   const folder = CATEGORY_FOLDERS[parseInt(id)] || "bl-series";
   const IMAGE_BASE = `/images/votaciones/${folder}/`;
 
- const getVotesLastDay = async (user_id, category_id) => {
-  const { supabase } = await import("../lib/supabase");
-  const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
+  const getVotesLastDay = async (user_id, category_id) => {
+    const { supabase } = await import("../lib/supabase");
+    const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
 
-  const { data, error } = await supabase
-    .from("votes")
-    .select("*")
-    .eq("user_id", user_id)
-    .eq("category_id", category_id)
-    .gte("created_at", oneDayAgo.toISOString());
+    const { data, error } = await supabase
+      .from("votes")
+      .select("*")
+      .eq("user_id", user_id)
+      .eq("category_id", category_id)
+      .gte("created_at", oneDayAgo.toISOString());
 
-  if (error) return [];
-  return data || [];
-};
+    if (error) return [];
+    return data || [];
+  };
 
   useEffect(() => {
     const loadData = async () => {
@@ -134,7 +134,6 @@ export default function VotePage() {
           setVoteCounts(counts);
         }
       } catch (e) {
-        console.error("Error cargando votación:", e);
         setVotacion(null);
       } finally {
         setCargando(false);
@@ -158,9 +157,17 @@ export default function VotePage() {
       user_id: userId
     });
 
+    // Límite por usuario (día)
     if (result?.limit) {
-      alert(t.limitReachedHour);
+      alert(t.limitReachedDay);
       setLimiteAlcanzado(true);
+      setModalOpen(false);
+      return;
+    }
+
+    // Límite por IP (demasiados votos desde la misma red)
+    if (result?.limit_ip) {
+      alert(t.limitReachedIp);
       setModalOpen(false);
       return;
     }
@@ -183,7 +190,7 @@ export default function VotePage() {
   if (cargando) return <div className="text-center p-10 text-white">{t.loading}</div>;
   if (!votacion) return <div className="text-center p-10 text-white">{t.notFound}</div>;
 
-const totalVotosDia = votosActuales.length;
+  const totalVotosDia = votosActuales.length;
   const totalGlobalVotes = Object.values(voteCounts).reduce((a, b) => a + b, 0);
 
   const candidatosOrdenados = [...(votacion.candidates || [])].sort((a, b) => {
@@ -232,14 +239,14 @@ const totalVotosDia = votosActuales.length;
           {/* Contador de votos */}
           <div className="mb-6 flex items-center gap-3 flex-wrap">
             <div className="bg-black/40 rounded-xl px-5 py-3 flex items-center gap-3">
-  <FontAwesomeIcon icon={faCheck} className="text-[#E3B24C]" />
-  <span className="text-white font-medium">
-    {t.votesUsedLastDay}{" "}
-    <span className={`font-bold ${limiteAlcanzado ? "text-red-400" : "text-[#E3B24C]"}`}>
-      {totalVotosDia} / 3
-    </span>
-  </span>
-</div>
+              <FontAwesomeIcon icon={faCheck} className="text-[#E3B24C]" />
+              <span className="text-white font-medium">
+                {t.votesUsedLastDay}{" "}
+                <span className={`font-bold ${limiteAlcanzado ? "text-red-400" : "text-[#E3B24C]"}`}>
+                  {totalVotosDia} / 3
+                </span>
+              </span>
+            </div>
             {limiteAlcanzado && (
               <span className="text-red-400 text-sm font-medium">
                 {t.limitReached}
@@ -259,7 +266,7 @@ const totalVotosDia = votosActuales.length;
           </div>
 
           {/* ========================= */}
-          {/*  TOP 5 FINALISTAS */}
+          {/* ⭐ TOP 5 FINALISTAS */}
           {/* ========================= */}
           <div className="mt-12 mb-8 text-center">
             <h2 className="text-4xl md:text-6xl font-extrabold text-[#E3B24C] tracking-wide uppercase drop-shadow-lg">
@@ -291,26 +298,22 @@ const totalVotosDia = votosActuales.length;
                   />
                   <div className="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors" />
 
-                  
-
                   <div className="absolute inset-0 flex flex-col justify-end p-6 text-white">
                     <h3 className="text-xl font-bold text-center mb-2 drop-shadow-lg">
                       {nombreCandidato}
                     </h3>
 
-                   <div className="flex flex-col items-center mb-2">
-  {/* Porcentaje arriba */}
-  <span className="text-xl font-bold text-[#E3B24C] drop-shadow-md">
-    {porcentaje}%
-  </span>
-  {/* Barrita de progreso */}
-  <div className="w-full bg-black/40 rounded-full h-2 mt-2">
-    <div
-      className="bg-[#E3B24C] h-2 rounded-full transition-all duration-500"
-      style={{ width: `${porcentaje}%` }}
-    />
-  </div>
-</div>
+                    <div className="flex flex-col items-center mb-2">
+                      <span className="text-xl font-bold text-[#E3B24C] drop-shadow-md">
+                        {porcentaje}%
+                      </span>
+                      <div className="w-full bg-black/40 rounded-full h-2 mt-2">
+                        <div
+                          className="bg-[#E3B24C] h-2 rounded-full transition-all duration-500"
+                          style={{ width: `${porcentaje}%` }}
+                        />
+                      </div>
+                    </div>
 
                     {votosDeEste > 0 && (
                       <span className="text-xs text-emerald-300 text-center mb-2">
@@ -345,7 +348,7 @@ const totalVotosDia = votosActuales.length;
           </div>
 
           {/* ========================= */}
-          {/*  ELIMINADOS */}
+          {/* ❌ ELIMINADOS */}
           {/* ========================= */}
           {eliminados.length > 0 && (
             <>
@@ -353,7 +356,6 @@ const totalVotosDia = votosActuales.length;
                 <h2 className="text-3xl md:text-4xl font-bold text-red-500 uppercase tracking-wide">
                   {t.eliminatedSection}
                 </h2>
-                
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 justify-items-center opacity-80">
@@ -376,16 +378,15 @@ const totalVotosDia = votosActuales.length;
                       />
                       <div className="absolute inset-0 bg-black/75" />
 
-                    
                       <div className="absolute inset-0 flex flex-col justify-end p-6 text-white">
                         <h3 className="text-xl font-bold text-center mb-2">
                           {nombreCandidato}
                         </h3>
 
                         <div className="flex flex-col items-center mb-4">
-                        <span className="text-sm font-semibold text-gray-400">
-                         {porcentaje}%
-                         </span>
+                          <span className="text-sm font-semibold text-gray-400">
+                            {porcentaje}%
+                          </span>
                         </div>
 
                         <button
@@ -403,13 +404,13 @@ const totalVotosDia = votosActuales.length;
           )}
 
           {/* Mensaje informativo */}
-        {totalVotosDia > 0 && (
-  <div className="mt-8 text-center text-gray-300 bg-black/40 py-3 px-4 rounded-lg max-w-md mx-auto">
-    {limiteAlcanzado
-      ? t.infoAllUsed
-      : t.infoPartial.replace("{count}", totalVotosDia)}
-  </div>
-)}
+          {totalVotosDia > 0 && (
+            <div className="mt-8 text-center text-gray-300 bg-black/40 py-3 px-4 rounded-lg max-w-md mx-auto">
+              {limiteAlcanzado
+                ? t.infoAllUsed
+                : t.infoPartial.replace("{count}", totalVotosDia)}
+            </div>
+          )}
 
         </div>
       </section>
