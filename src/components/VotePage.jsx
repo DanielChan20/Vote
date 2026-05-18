@@ -1,16 +1,11 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faHouse, faArrowRight, faCheck, faBan } from "@fortawesome/free-solid-svg-icons";
-import {
-  getCategoriesWithCandidates,
-  voteCandidate,
-  getVotesCountByCategory,
-  getUserId
-} from "../lib/api";
+import { faHouse, faCheck } from "@fortawesome/free-solid-svg-icons";
+//  Importamos los datos locales
+import votacionesData from "../data/votaciones";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import VoteModal from "../components/VoteModal";
 import { useLanguage } from "../contexts/LanguageContext";
 
 const CATEGORY_FOLDERS = {
@@ -35,16 +30,11 @@ const translations = {
     home: "Home",
     votes: "Votaciones",
     finalPhase: "FASE FINAL - TOP 5",
-    /*     votesUsedLastDay: "Votos usados hoy:", */
     votesUsedLastDay: "Gracias por apoyar a sus favoritos y llenar esta edición de emoción. Las votaciones han finalizado oficialmente.",
     limitReached: "Límite alcanzado.",
-    /*  marquee: "VOTACIÓN ABIERTA • ¡PARTICIPA AHORA! •",
-    vote: "VOTAR", */
     marquee: "VOTACIÓN CERRADA • ¡GRACIAS POR PARTICIPAR! •",
     vote: "VOTACIÓN FINALIZADA",
     limitReachedBtn: "LÍMITE ALCANZADO",
-    /* eliminated: "YA NO PUEDE RECIBIR VOTOS",
-    eliminatedSection: "Estos candidatos ya no pueden recibir votos", */
     eliminated: "VOTACIÓN FINALIZADA",
     eliminatedSection: "Agradecemos a todos los increíbles nominados que formaron parte de esta votación.",
     finalistsSection: "TOP 5 FINALISTAS",
@@ -62,21 +52,17 @@ const translations = {
     infoPartial: "Has usado {count} de 3 votos hoy."
   },
   en: {
+    // (Mantén las traducciones en inglés si las usas, o déjalas igual)
     loading: "Loading...",
     notFound: "Voting not found",
     home: "Home",
     votes: "Votes",
     finalPhase: "FINAL PHASE - TOP 5",
-    /*     votesUsedLastDay: "Votes used today:", */
     votesUsedLastDay: "Thank you for all the support and excitement during these votings. Voting has officially closed.",
     limitReached: "Limit reached.",
-    /* marquee: "VOTING OPEN • PARTICIPATE NOW! •",
-    vote: "VOTE", */
     marquee: "VOTING CLOSED • THANK YOU FOR PARTICIPATING! •",
     vote: "VOTING CLOSED",
     limitReachedBtn: "LIMIT REACHED",
-    /* eliminated: "VOTING IS CLOSED",
-    eliminatedSection: "These candidates can no longer receive votes", */
     eliminated: "VOTING CLOSED",
     eliminatedSection: "We thank all the incredible nominees who were part of this voting.",
     finalistsSection: "TOP 5 FINALISTS",
@@ -102,115 +88,43 @@ export default function VotePage() {
 
   const [votacion, setVotacion] = useState(null);
   const [cargando, setCargando] = useState(true);
-  const [votosActuales, setVotosActuales] = useState([]);
-  const [voteCounts, setVoteCounts] = useState({});
-  const [modalOpen, setModalOpen] = useState(false);
-  const [participanteSeleccionado, setParticipanteSeleccionado] = useState(null);
-  const [limiteAlcanzado, setLimiteAlcanzado] = useState(false);
 
-  const folder = CATEGORY_FOLDERS[parseInt(id)] || "bl-series";
-  const IMAGE_BASE = `/images/votaciones/${folder}/`;
-
-  const getVotesLastDay = async (user_id, category_id) => {
-    const { supabase } = await import("../lib/supabase");
-    const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
-
-    const { data, error } = await supabase
-      .from("votes")
-      .select("*")
-      .eq("user_id", user_id)
-      .eq("category_id", category_id)
-      .gte("created_at", oneDayAgo.toISOString());
-
-    if (error) return [];
-    return data || [];
-  };
+ 
 
   useEffect(() => {
-    const loadData = async () => {
-      try {
-        const data = await getCategoriesWithCandidates();
-        const encontrada = data.find(v => v.id === parseInt(id));
-        setVotacion(encontrada || null);
-
-        if (encontrada) {
-          const userId = getUserId();
-
-          const votosDia = await getVotesLastDay(userId, encontrada.id);
-          setVotosActuales(votosDia.map(v => v.candidate_id));
-          setLimiteAlcanzado(votosDia.length >= 3);
-
-          const counts = await getVotesCountByCategory(encontrada.id);
-          setVoteCounts(counts);
-        }
-      } catch (e) {
-        setVotacion(null);
-      } finally {
-        setCargando(false);
-      }
-    };
-
-    loadData();
-  }, [id]);
-
-  const abrirModalVotar = (participante) => {
-    setParticipanteSeleccionado(participante);
-    setModalOpen(true);
-  };
-
-  const confirmarAccion = async () => {
-    const userId = getUserId();
-
-    const result = await voteCandidate({
-      candidate_id: participanteSeleccionado.id,
-      category_id: votacion.id,
-      user_id: userId
-    });
-
-    // Límite por usuario (día)
-    if (result?.limit) {
-      alert(t.limitReachedDay);
-      setLimiteAlcanzado(true);
-      setModalOpen(false);
-      return;
-    } 
-
-    // Límite por IP (demasiados votos desde la misma red)
-    if (result?.limit_ip) {
-      alert(t.limitReachedIp);
-      setModalOpen(false);
-      return;
-    } 
-
-    if (!result) {
-      alert(t.errorVote);
-      return;
+    // Cargar datos desde el archivo local
+    const categoria = votacionesData.find(v => v.id === parseInt(id));
+    if (categoria) {
+      // Convertir "participants" a "candidates" para mantener compatibilidad con el JSX
+      const candidates = categoria.participants.map(p => ({
+        id: p.id,
+        name_es: p.name_es,
+        name_en: p.name_en,
+        image: p.image,
+        votes: p.votes || 0,
+        // Para determinar finalistas, ordenamos por votos y los primeros 5 serán finalistas
+        is_finalist: false // lo calcularemos luego
+      }));
+      // Ordenar por votos descendente
+      candidates.sort((a, b) => b.votes - a.votes);
+      // Los primeros 5 son finalistas
+      candidates.forEach((c, idx) => {
+        c.is_finalist = idx < 5;
+      });
+      setVotacion({
+        ...categoria,
+        candidates: candidates
+      });
     }
-
-    const nuevosVotos = [...votosActuales, participanteSeleccionado.id];
-    setVotosActuales(nuevosVotos);
-    setLimiteAlcanzado(nuevosVotos.length >= 3);
-
-    const counts = await getVotesCountByCategory(votacion.id);
-    setVoteCounts(counts);
-
-    setModalOpen(false);
-  };
+    setCargando(false);
+  }, [id]);
 
   if (cargando) return <div className="text-center p-10 text-white">{t.loading}</div>;
   if (!votacion) return <div className="text-center p-10 text-white">{t.notFound}</div>;
 
-  const totalVotosDia = votosActuales.length;
-  const totalGlobalVotes = Object.values(voteCounts).reduce((a, b) => a + b, 0);
-
-  const candidatosOrdenados = [...(votacion.candidates || [])].sort((a, b) => {
-    const votosA = voteCounts[a.id] || 0;
-    const votosB = voteCounts[b.id] || 0;
-    return votosB - votosA;
-  });
-
-  const finalistas = candidatosOrdenados.filter(c => c.is_finalist);
-  const eliminados = candidatosOrdenados.filter(c => !c.is_finalist);
+  const totalGlobalVotes = votacion.candidates.reduce((sum, p) => sum + p.votes, 0);
+  const finalistas = votacion.candidates.filter(c => c.is_finalist);
+  const eliminados = votacion.candidates.filter(c => !c.is_finalist);
 
   const titulo = language === "es" ? votacion.title_es : votacion.title_en;
   const descripcion = language === "es" ? votacion.description_es : votacion.description_en;
@@ -246,40 +160,28 @@ export default function VotePage() {
             <p className="mt-6 text-lg md:text-xl text-gray-200">{descripcion}</p>
           </div>
 
-          {/* Contador de votos */}
+          {/* Contador de votos (mensaje de cierre) */}
           <div className="mb-6 flex items-center gap-3 flex-wrap">
             <div className="bg-black/40 rounded-xl px-5 py-3 flex items-center gap-3">
               <FontAwesomeIcon icon={faCheck} className="text-[#E3B24C]" />
               <span className="text-white font-medium">
-                {/* {t.votesUsedLastDay}{" "}
-                <span className={`font-bold ${limiteAlcanzado ? "text-red-400" : "text-[#E3B24C]"}`}>
-                  {totalVotosDia} / 3
-                </span> */}
                 {t.votesUsedLastDay}
-                
               </span>
             </div>
-          { /* {limiteAlcanzado && (
-              <span className="text-red-400 text-sm font-medium">
-                {t.limitReached}
-              </span>  
-            )} */}
           </div>
 
-          {/* Barra marquee */}
+          {/* Barra marquee (gris) */}
           <div className="relative w-screen left-1/2 -ml-[50vw] bg-gray-500 py-3 overflow-hidden my-6">
             <div className="max-w-screen-xl mx-auto px-6 md:px-20">
               <div className="marquee">
-                <span className="text-[#FFFFF] font-semibold text-lg md:text-xl whitespace-nowrap">
+                <span className="text-white font-semibold text-lg md:text-xl whitespace-nowrap">
                   {t.marquee} {t.marquee} {t.marquee}
                 </span>
               </div>
             </div>
           </div>
 
-          {/* ========================= */}
-          {/*  TOP 5 FINALISTAS */}
-          {/* ========================= */}
+          {/* TOP 5 FINALISTAS */}
           <div className="mt-12 mb-8 text-center">
             <h2 className="text-4xl md:text-6xl font-extrabold text-[#E3B24C] tracking-wide uppercase drop-shadow-lg">
               {t.finalistsSection}
@@ -291,8 +193,7 @@ export default function VotePage() {
 
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8 justify-items-center">
             {finalistas.map((p, idx) => {
-              const votosDeEste = votosActuales.filter(cid => cid === p.id).length;
-              const votosGlobales = voteCounts[p.id] || 0;
+              const votosGlobales = p.votes;
               const porcentaje = totalGlobalVotes > 0
                 ? ((votosGlobales / totalGlobalVotes) * 100).toFixed(1)
                 : 0;
@@ -304,7 +205,7 @@ export default function VotePage() {
                   className="w-64 sm:w-72 md:w-80 aspect-[2/3] relative group overflow-hidden rounded-2xl shadow-2xl border-2 border-[#E3B24C] hover:scale-105 transition-all duration-300"
                 >
                   <img
-                    src={p.image ? IMAGE_BASE + encodeURIComponent(p.image) : ""}
+                    src={p.image}
                     alt={nombreCandidato}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
@@ -327,48 +228,20 @@ export default function VotePage() {
                       </div>
                     </div>
 
-                    {votosDeEste > 0 && (
-                      <span className="text-xs text-emerald-300 text-center mb-2">
-                        {t.you} {votosDeEste}{" "}
-                        {votosDeEste === 1 ? t.voteGivenSingular : t.voteGivenPlural}
-                      </span>
-                    )}
-
-                    {/*<button
-                      onClick={() => { if (!limiteAlcanzado) abrirModalVotar(p); }}
-                      disabled={limiteAlcanzado}
-                      className={`w-full rounded-xl py-3 flex gap-2 items-center justify-center transition font-semibold ${
-                        limiteAlcanzado
-                          ? "bg-gray-600 cursor-not-allowed opacity-60"
-                          : votosDeEste > 0
-                          ? "bg-emerald-600 hover:bg-emerald-700 cursor-pointer"
-                          : "bg-[#8A6A2F] hover:bg-[#C99A3A] cursor-pointer"
-                      }`}
+                    {/* Botón deshabilitado (ya no se vota) */}
+                    <button
+                      disabled
+                      className="w-full rounded-xl py-3 bg-gray-600 opacity-60 cursor-not-allowed font-semibold"
                     >
-                      {limiteAlcanzado ? (
-                        <><FontAwesomeIcon icon={faBan} /> {t.limitReachedBtn}</>
-                      ) : votosDeEste > 0 ? (
-                        <><FontAwesomeIcon icon={faCheck} /> {t.vote} ({votosDeEste})</>
-                      ) : (
-                        <>{t.vote} <FontAwesomeIcon icon={faArrowRight} /></>
-                      )}
-                    </button> */}
-
-                <button
-  disabled
-  className="w-full rounded-xl py-3 bg-gray-600 opacity-60 cursor-not-allowed font-semibold"
->
-  {t.eliminated}
-</button>
+                      {t.eliminated}
+                    </button>
                   </div>
                 </div>
               );
             })}
           </div>
 
-          {/* ========================= */}
-          {/*  ELIMINADOS */}
-          {/* ========================= */}
+          {/* ELIMINADOS */}
           {eliminados.length > 0 && (
             <>
               <div className="mt-24 mb-8 text-center">
@@ -379,7 +252,7 @@ export default function VotePage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 justify-items-center opacity-80">
                 {eliminados.map((p) => {
-                  const votosGlobales = voteCounts[p.id] || 0;
+                  const votosGlobales = p.votes;
                   const porcentaje = totalGlobalVotes > 0
                     ? ((votosGlobales / totalGlobalVotes) * 100).toFixed(1)
                     : 0;
@@ -391,10 +264,10 @@ export default function VotePage() {
                       className="w-64 sm:w-72 md:w-80 aspect-[2/3] relative overflow-hidden rounded-2xl shadow-2xl grayscale"
                     >
                       <img
-                        src={p.image ? IMAGE_BASE + encodeURIComponent(p.image) : ""}
-                        alt={nombreCandidato}
-                        className="absolute inset-0 w-full h-full object-cover"
-                      />
+  src={p.image}
+  alt={nombreCandidato}
+  className="absolute inset-0 w-full h-full object-cover"
+/>
                       <div className="absolute inset-0 bg-black/75" />
 
                       <div className="absolute inset-0 flex flex-col justify-end p-6 text-white">
@@ -410,7 +283,7 @@ export default function VotePage() {
 
                         <button
                           disabled
-                          className="w-full rounded-xl py-3 bg-red-900 opacity-60 cursor-not-allowed font-semibold"
+                          className="w-full rounded-xl py-3 bg-gray-600 opacity-60 cursor-not-allowed font-semibold"
                         >
                           {t.eliminated}
                         </button>
@@ -421,27 +294,8 @@ export default function VotePage() {
               </div>
             </>
           )}
-
-          {/* Mensaje informativo */}
-          {totalVotosDia > 0 && (
-            <div className="mt-8 text-center text-gray-300 bg-black/40 py-3 px-4 rounded-lg max-w-md mx-auto">
-              {limiteAlcanzado
-                ? t.infoAllUsed
-                : t.infoPartial.replace("{count}", totalVotosDia)}
-            </div>
-          )}
-
         </div>
       </section>
-
-      <VoteModal
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        onConfirm={confirmarAccion}
-        participantName={language === "es" ? participanteSeleccionado?.name_es : participanteSeleccionado?.name_en || ""}
-        isVoting={false}
-      />
-
       <Footer />
     </>
   );
