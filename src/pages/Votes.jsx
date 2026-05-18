@@ -6,7 +6,7 @@ import { getCategoriesWithCandidates } from "../lib/api";
 import { useLanguage } from "../contexts/LanguageContext";
 import translations from "../translations";
 
-// ✅ MAPA DE CARPETAS POR CATEGORÍA
+// MAPA DE CARPETAS POR CATEGORÍA
 const CATEGORY_FOLDERS = {
   11: "best-bl-couple",
   12: "best-gl-couple",
@@ -25,8 +25,9 @@ const CATEGORY_FOLDERS = {
 //  Función para obtener la URL de la imagen
 const getImageUrl = (categoryId, imageName) => {
   if (!imageName) return null;
-  const folder = CATEGORY_FOLDERS[categoryId] || "bl-series";
-  return `/images/votaciones/${folder}/${encodeURIComponent(imageName)}`;
+//Con supabase
+//   const folder = CATEGORY_FOLDERS[categoryId] || "bl-series";
+//  return `/images/votaciones/${folder}/${encodeURIComponent(imageName)}`;
 };
 
 function VoteCard({ vote }) {
@@ -67,7 +68,8 @@ function VoteCard({ vote }) {
                 to={`/votar/${vote.id}`}
                 className="w-36 sm:w-40 md:w-44 lg:w-48 aspect-[2/3] relative group overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-shadow block"
               >
-                <img
+            {/* 
+               <img
                   src={IMAGE_BASE + encodeURIComponent(participant.image)}
                   alt={participantName}
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
@@ -75,6 +77,16 @@ function VoteCard({ vote }) {
                     e.target.src = "https://via.placeholder.com/400x600?text=No+Image";
                   }}
                 />
+                */}
+              <img
+  src={participant.image}
+  alt={participantName}
+  className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+  onError={(e) => {
+    e.target.style.display = 'none';
+  }}
+/>
+
 
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/60 transition-colors" />
 
@@ -130,7 +142,10 @@ export default function Votes({ initialScroll = false }) {
         if (allCandidates.length > 0) {
           const randomIndex = Math.floor(Math.random() * allCandidates.length);
           const randomCandidate = allCandidates[randomIndex];
-          setImagenFondo(getImageUrl(randomCandidate.category_id, randomCandidate.image));
+        // Con supabase
+        //  setImagenFondo(getImageUrl(randomCandidate.category_id, randomCandidate.image));
+        setImagenFondo(randomCandidate.image);
+
         }
         
       } catch (e) {
@@ -151,8 +166,10 @@ export default function Votes({ initialScroll = false }) {
     intervaloRef.current = setInterval(() => {
       const randomIndex = Math.floor(Math.random() * todosLosCandidatos.length);
       const randomCandidate = todosLosCandidatos[randomIndex];
-      const nuevaImagen = getImageUrl(randomCandidate.category_id, randomCandidate.image);
-      setImagenFondo(nuevaImagen);
+   //Supabase
+   //    const nuevaImagen = getImageUrl(randomCandidate.category_id, randomCandidate.image);
+    //  setImagenFondo(nuevaImagen);
+    setImagenFondo(randomCandidate.image);
     }, 5000);
 
     return () => {

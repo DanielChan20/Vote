@@ -8,7 +8,7 @@ import Contact from './pages/Contact';
 import VotePage from './components/VotePage';
 import ScrollToTop from './components/ScrollToTop';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { supabase } from "./lib/supabase";
+//import { supabase } from "./lib/supabase";
 
 
 export default function AppRouter() {
