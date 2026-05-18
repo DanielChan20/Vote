@@ -31,7 +31,8 @@ const translations = {
 },
     // ShowVote
     showVote: {
-      marquee: "VOTACIÓN ABIERTA   •   ¡PARTICIPA AHORA!  •  ",
+      //      marquee: "VOTACIÓN ABIERTA   •   ¡PARTICIPA AHORA!  •  ",
+      marquee: "VOTACIÓN CERRADA   •   ¡GRACIAS POR PARTICIPAR!  •  ",
       button: "¡VOTAR AHORA!",
     },
     // NewsCards
@@ -139,7 +140,8 @@ const translations = {
 },
     // ShowVote
     showVote: {
-      marquee: "VOTING OPEN   •   PARTICIPATE NOW!  •  ",
+      //      marquee: "VOTING OPEN   •   PARTICIPATE NOW!  •  ",
+      marquee: "VOTING CLOSED   •   THANK YOU FOR PARTICIPATING!  •  ",
       button: "VOTE NOW!",
     },
     // NewsCards

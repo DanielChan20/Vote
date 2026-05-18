@@ -35,13 +35,18 @@ const translations = {
     home: "Home",
     votes: "Votaciones",
     finalPhase: "FASE FINAL - TOP 5",
-    votesUsedLastDay: "Votos usados hoy:",
+    /*     votesUsedLastDay: "Votos usados hoy:", */
+    votesUsedLastDay: "Gracias por apoyar a sus favoritos y llenar esta edición de emoción. Las votaciones han finalizado oficialmente.",
     limitReached: "Límite alcanzado.",
-    marquee: "VOTACIÓN ABIERTA • ¡PARTICIPA AHORA! •",
-    vote: "VOTAR",
+    /*  marquee: "VOTACIÓN ABIERTA • ¡PARTICIPA AHORA! •",
+    vote: "VOTAR", */
+    marquee: "VOTACIÓN CERRADA • ¡GRACIAS POR PARTICIPAR! •",
+    vote: "VOTACIÓN FINALIZADA",
     limitReachedBtn: "LÍMITE ALCANZADO",
-    eliminated: "YA NO PUEDE RECIBIR VOTOS",
-    eliminatedSection: "Estos candidatos ya no pueden recibir votos",
+    /* eliminated: "YA NO PUEDE RECIBIR VOTOS",
+    eliminatedSection: "Estos candidatos ya no pueden recibir votos", */
+    eliminated: "VOTACIÓN FINALIZADA",
+    eliminatedSection: "Agradecemos a todos los increíbles nominados que formaron parte de esta votación.",
     finalistsSection: "TOP 5 FINALISTAS",
     you: "Tú:",
     voteSingular: "voto",
@@ -62,13 +67,18 @@ const translations = {
     home: "Home",
     votes: "Votes",
     finalPhase: "FINAL PHASE - TOP 5",
-    votesUsedLastDay: "Votes used today:",
+    /*     votesUsedLastDay: "Votes used today:", */
+    votesUsedLastDay: "Thank you for all the support and excitement during these votings. Voting has officially closed.",
     limitReached: "Limit reached.",
-    marquee: "VOTING OPEN • PARTICIPATE NOW! •",
-    vote: "VOTE",
+    /* marquee: "VOTING OPEN • PARTICIPATE NOW! •",
+    vote: "VOTE", */
+    marquee: "VOTING CLOSED • THANK YOU FOR PARTICIPATING! •",
+    vote: "VOTING CLOSED",
     limitReachedBtn: "LIMIT REACHED",
-    eliminated: "VOTING IS CLOSED",
-    eliminatedSection: "These candidates can no longer receive votes",
+    /* eliminated: "VOTING IS CLOSED",
+    eliminatedSection: "These candidates can no longer receive votes", */
+    eliminated: "VOTING CLOSED",
+    eliminatedSection: "We thank all the incredible nominees who were part of this voting.",
     finalistsSection: "TOP 5 FINALISTS",
     you: "You:",
     voteSingular: "vote",
@@ -163,14 +173,14 @@ export default function VotePage() {
       setLimiteAlcanzado(true);
       setModalOpen(false);
       return;
-    }
+    } 
 
     // Límite por IP (demasiados votos desde la misma red)
     if (result?.limit_ip) {
       alert(t.limitReachedIp);
       setModalOpen(false);
       return;
-    }
+    } 
 
     if (!result) {
       alert(t.errorVote);
@@ -241,24 +251,26 @@ export default function VotePage() {
             <div className="bg-black/40 rounded-xl px-5 py-3 flex items-center gap-3">
               <FontAwesomeIcon icon={faCheck} className="text-[#E3B24C]" />
               <span className="text-white font-medium">
-                {t.votesUsedLastDay}{" "}
+                {/* {t.votesUsedLastDay}{" "}
                 <span className={`font-bold ${limiteAlcanzado ? "text-red-400" : "text-[#E3B24C]"}`}>
                   {totalVotosDia} / 3
-                </span>
+                </span> */}
+                {t.votesUsedLastDay}
+                
               </span>
             </div>
-            {limiteAlcanzado && (
+          { /* {limiteAlcanzado && (
               <span className="text-red-400 text-sm font-medium">
                 {t.limitReached}
-              </span>
-            )}
+              </span>  
+            )} */}
           </div>
 
           {/* Barra marquee */}
-          <div className="relative w-screen left-1/2 -ml-[50vw] bg-[#E3B24C] py-3 overflow-hidden my-6">
+          <div className="relative w-screen left-1/2 -ml-[50vw] bg-gray-500 py-3 overflow-hidden my-6">
             <div className="max-w-screen-xl mx-auto px-6 md:px-20">
               <div className="marquee">
-                <span className="text-[#0A0A0A] font-semibold text-lg md:text-xl whitespace-nowrap">
+                <span className="text-[#FFFFF] font-semibold text-lg md:text-xl whitespace-nowrap">
                   {t.marquee} {t.marquee} {t.marquee}
                 </span>
               </div>
@@ -266,7 +278,7 @@ export default function VotePage() {
           </div>
 
           {/* ========================= */}
-          {/* ⭐ TOP 5 FINALISTAS */}
+          {/*  TOP 5 FINALISTAS */}
           {/* ========================= */}
           <div className="mt-12 mb-8 text-center">
             <h2 className="text-4xl md:text-6xl font-extrabold text-[#E3B24C] tracking-wide uppercase drop-shadow-lg">
@@ -322,7 +334,7 @@ export default function VotePage() {
                       </span>
                     )}
 
-                    <button
+                    {/*<button
                       onClick={() => { if (!limiteAlcanzado) abrirModalVotar(p); }}
                       disabled={limiteAlcanzado}
                       className={`w-full rounded-xl py-3 flex gap-2 items-center justify-center transition font-semibold ${
@@ -340,7 +352,14 @@ export default function VotePage() {
                       ) : (
                         <>{t.vote} <FontAwesomeIcon icon={faArrowRight} /></>
                       )}
-                    </button>
+                    </button> */}
+
+                <button
+  disabled
+  className="w-full rounded-xl py-3 bg-gray-600 opacity-60 cursor-not-allowed font-semibold"
+>
+  {t.eliminated}
+</button>
                   </div>
                 </div>
               );
@@ -348,7 +367,7 @@ export default function VotePage() {
           </div>
 
           {/* ========================= */}
-          {/* ❌ ELIMINADOS */}
+          {/*  ELIMINADOS */}
           {/* ========================= */}
           {eliminados.length > 0 && (
             <>

@@ -153,10 +153,12 @@ export default function ShowVote() {
           })}
         </div>
 
-        <div className="mt-12 relative w-screen left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-[#E3B24C] py-4 md:py-5 overflow-hidden shadow-lg">
+{/* <div className="mt-12 relative w-screen left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-[#E3B24C] py-4 md:py-5 overflow-hidden shadow-lg"> */}
+        <div className="mt-12 relative w-screen left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-gray-500 py-4 md:py-5 overflow-hidden shadow-lg">
           <div className="max-w-screen-xl mx-auto px-4">
             <div className="marquee">
-              <span className="text-[#0A0A0A] font-black text-xl md:text-2xl uppercase tracking-wider inline-block whitespace-nowrap">
+              {/*<span className="text-[#0A0A0A] font-black text-xl md:text-2xl uppercase tracking-wider inline-block whitespace-nowrap"> */}
+              <span className="text-[#FFFFF] font-black text-xl md:text-2xl uppercase tracking-wider inline-block whitespace-nowrap">
                  {t.marquee}  {t.marquee}  {t.marquee}  {t.marquee}  {t.marquee}  {t.marquee}
               </span>
             </div>
