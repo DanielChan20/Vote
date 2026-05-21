@@ -6,6 +6,7 @@
     title_en: "LOVE IS LOVE: MOST IMPACT BL SERIES",
     description_es: "Vota por la mejor serie BL del año.",
     description_en: "Vote for the best BL series of the year.",
+    winner: "/images/votaciones/1a.png",
     participants: [
       { id: 1, name_es: "KHEMJIRA", name_en: "KHEMJIRA", image: "/images/votaciones/bl-series/1. khemjira.jpg", votes: 0 },
       { id: 2, name_es: "TOP FORM", name_en: "TOP FORM", image: "/images/votaciones/bl-series/2. Top Form.jpg", votes: 0 },
@@ -32,6 +33,7 @@
     title_en: "LOVE IS LOVE: MOST IMPACT GL SERIES",
     description_es: "Vota por la mejor serie GL del año.",
     description_en: "Vote for the best GL series of the year.",
+    winner: "/images/votaciones/2a.png",
     participants: [
       { id: 1, name_es: "US", name_en: "US", image: "/images/votaciones/gl-series/1. US.jpeg", votes: 214 },
       { id: 2, name_es: "MY SAFE ZONE", name_en: "MY SAFE ZONE", image: "/images/votaciones/gl-series/2. MY SAFE ZONE.jpg", votes: 317 },
@@ -52,6 +54,7 @@
     title_en: "MUSIC & LOVE: BEST ROMANTIC ORIGINAL SONG",
     description_es: "Vota por la mejor canción original romántica.",
     description_en: "Vote for the best romantic original song.",
+    winner: "/images/votaciones/3a.png",
     participants: [
       { id: 1, name_es: "BE CONFIDENT - KHEMJIRA", name_en: "BE CONFIDENT - KHEMJIRA", image: "/images/votaciones/best-ost/1.be confident- khemjira.jpg", votes: 0 },
       { id: 2, name_es: "MOONLIGHT - ONLY YOU", name_en: "MOONLIGHT - ONLY YOU", image: "/images/votaciones/best-ost/2 .MOONLIGHT - ONLY YOU THE SERIES.jpg", votes: 16479 },
@@ -70,6 +73,7 @@
     title_en: "OUTSTANDING THAI LAKORN",
     description_es: "Selecciona el mejor Lakorn tailandés.",
     description_en: "Choose the best Thai Lakorn.",
+    winner: "/images/votaciones/4a.png",
     participants: [
       { id: 1, name_es: "9 YEARS OF YOU", name_en: "9 YEARS OF YOU", image: "/images/votaciones/best-lakorn/1. 9yearsof you.jpg", votes: 13 },
       { id: 2, name_es: "HOMEROOM", name_en: "HOMEROOM", image: "/images/votaciones/best-lakorn/2. homeroom.jpg", votes: 14 },
@@ -86,6 +90,7 @@
     title_en: "RISING THAI ARTIST OF THE YEAR",
     description_es: "Vota por el artista revelación tailandés.",
     description_en: "Vote for the rising Thai artist.",
+    winner: "/images/votaciones/5a.png",
     participants: [
       { id: 1, name_es: "FOURTH NATTAWAT", name_en: "FOURTH NATTAWAT", image: "/images/votaciones/rising-artist/1.Fourth Nattawat.jpeg", votes: 0 },
       { id: 2, name_es: "ORM KORNNAPHAT", name_en: "ORM KORNNAPHAT", image: "/images/votaciones/rising-artist/2. orm kornnaphat.jpeg", votes: 7325 },
@@ -108,6 +113,7 @@
     title_en: "THAI GROUP OF THE YEAR",
     description_es: "Vota por el mejor grupo tailandés del año.",
     description_en: "Vote for the best Thai group of the year.",
+    winner: "/images/votaciones/6a.png",
     participants: [
       { id: 1, name_es: "BUS", name_en: "BUS", image: "/images/votaciones/thai-group/1. BUS.jpeg", votes: 0 },
       { id: 2, name_es: "4EVE", name_en: "4EVE", image: "/images/votaciones/thai-group/2. 4EVE.jpeg", votes: 177 },
@@ -130,6 +136,7 @@
     title_en: "THAI SINGER OF THE YEAR",
     description_es: "Vota por el mejor cantante tailandés del año.",
     description_en: "Vote for the best Thai singer of the year.",
+    winner: "/images/votaciones/7a.png",
     participants: [
       { id: 1, name_es: "JEFF SATUR", name_en: "JEFF SATUR", image: "/images/votaciones/thai-singer/1. jeff satur.jpg", votes: 1167 },
       { id: 2, name_es: "BILLKIN", name_en: "BILLKIN", image: "/images/votaciones/thai-singer/2. billkin.jpg", votes: 0 },
@@ -148,6 +155,7 @@
     title_en: "THAI SONG OF THE YEAR",
     description_es: "Vota por la mejor canción tailandesa del año.",
     description_en: "Vote for the best Thai song of the year.",
+    winner: "/images/votaciones/8a.png",
     participants: [
       { id: 1, name_es: "THON SAI BUA - THREE MAN DOWN", name_en: "THON SAI BUA - THREE MAN DOWN", image: "/images/votaciones/thai-song/1.THON SAI BUA  - Three Man Down_.webp", votes: 0 },
       { id: 2, name_es: "LOST AND FOUND", name_en: "LOST AND FOUND", image: "/images/votaciones/thai-song/2. LOST AND FOUND.jpg", votes: 458 },
@@ -166,6 +174,7 @@
     title_en: "THAI VISUAL & PRODUCTION ARTS ON SCREEN",
     description_es: "Reconoce la mejor producción visual tailandesa.",
     description_en: "Recognize the best Thai visual production.",
+    winner: "/images/votaciones/9a.png",
     participants: [
       { id: 1, name_es: "KHEMJIRA", name_en: "KHEMJIRA", image: "/images/votaciones/visual-production/1. Khemjira_.jpg", votes: 290 },
       { id: 2, name_es: "THE RED ENVELOPE", name_en: "THE RED ENVELOPE", image: "/images/votaciones/visual-production/2. THE RED ENVELOPE_.jpg", votes: 33 },
@@ -184,6 +193,7 @@
     title_en: "THE ART OF TRAGEDY: THAI SUSPENSE & ACTION AT ITS FINEST",
     description_es: "Vota por la mejor producción de suspenso y acción.",
     description_en: "Vote for the best suspense and action production.",
+    winner: "/images/votaciones/10a.png",
     participants: [
       { id: 1, name_es: "ZOMVIVOR", name_en: "ZOMVIVOR", image: "/images/votaciones/suspense-action/1. zomvivor.jpg", votes: 179 },
       { id: 2, name_es: "DARE YOU TO DEATH", name_en: "DARE YOU TO DEATH", image: "/images/votaciones/suspense-action/2. Dare You To Death.jpg", votes: 421 },
@@ -200,6 +210,7 @@
     title_en: "THE MAGIC OF LOVE: BEST BL COUPLE",
     description_es: "Vota por la mejor pareja BL del año.",
     description_en: "Vote for the best BL couple of the year.",
+    winner: "/images/votaciones/11a.png",
     participants: [
       { id: 1, name_es: "PERTHSANTA", name_en: "PERTHSANTA", image: "/images/votaciones/best-bl-couple/1. PERTHSANTA.jpg", votes: 0 },
       { id: 2, name_es: "KENGNAMPING", name_en: "KENGNAMPING", image: "/images/votaciones/best-bl-couple/2. KENGNAMPING.jpg", votes: 0 },
@@ -222,6 +233,7 @@
     title_en: "THE MAGIC OF LOVE: BEST GL COUPLE",
     description_es: "Vota por la mejor pareja GL del año.",
     description_en: "Vote for the best GL couple of the year.",
+    winner: "/images/votaciones/12a.png",
     participants: [
       { id: 1, name_es: "LINGORM", name_en: "LINGORM", image: "/images/votaciones/best-gl-couple/1. lingorm.jpg", votes: 19818 },
       { id: 2, name_es: "EMIBONNIE", name_en: "EMIBONNIE", image: "/images/votaciones/best-gl-couple/2. EMIBONNIE.jpg", votes: 0 },
