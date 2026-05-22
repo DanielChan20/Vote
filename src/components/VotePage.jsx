@@ -123,10 +123,14 @@ export default function VotePage() {
   if (!votacion) return <div className="text-center p-10 text-white">{t.notFound}</div>;
 
   const totalGlobalVotes = votacion.candidates.reduce((sum, p) => sum + p.votes, 0);
+
+  const winner = votacion.candidates[0];
   const finalistas = votacion.candidates.filter(c => c.is_finalist);
   const eliminados = votacion.candidates.filter(c => !c.is_finalist);
 
   const titulo = language === "es" ? votacion.title_es : votacion.title_en;
+
+  
   const descripcion = language === "es" ? votacion.description_es : votacion.description_en;
 
   return (
@@ -154,11 +158,28 @@ export default function VotePage() {
             <span className="text-white font-medium">{titulo}</span>
           </div>
 
+          
+
           {/* Título y descripción */}
-          <div className="max-w-3xl mb-10">
+          <div className="max-w-3xl mb-14">
             <h1 className="text-4xl md:text-6xl font-bold">{titulo}</h1>
-            <p className="mt-6 text-lg md:text-xl text-gray-200">{descripcion}</p>
+             
+          {/* <p className="mt-6 text-lg md:text-xl text-gray-200">{descripcion}</p> */}
           </div>
+ {/* 🏆 GANADOR - IMAGEN ENORME */}
+{votacion.winner && (
+  <div className="w-full mb-12">
+    <div className="relative w-full max-w-full mx-auto">
+      <img
+        src={votacion.winner}
+        alt="Ganador"
+        className="w-full rounded-2xl shadow-2xl object-contain"
+        style={{ maxHeight: "150vh" }}
+      />
+    </div>
+  </div>
+)}
+         
 
           {/* Contador de votos (mensaje de cierre) */}
           <div className="mb-6 flex items-center gap-3 flex-wrap">
@@ -191,7 +212,7 @@ export default function VotePage() {
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8 justify-items-center">
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 justify-items-center">
             {finalistas.map((p, idx) => {
               const votosGlobales = p.votes;
               const porcentaje = totalGlobalVotes > 0
@@ -202,7 +223,7 @@ export default function VotePage() {
               return (
                 <div
                   key={p.id}
-                  className="w-64 sm:w-72 md:w-80 aspect-[2/3] relative group overflow-hidden rounded-2xl shadow-2xl border-2 border-[#E3B24C] hover:scale-105 transition-all duration-300"
+                  className="w-40 sm:w-40 md:w-80 aspect-[2/3] relative group overflow-hidden rounded-2xl shadow-2xl border-2 border-[#E3B24C] hover:scale-105 transition-all duration-300"
                 >
                   <img
                     src={p.image}
@@ -250,7 +271,7 @@ export default function VotePage() {
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 justify-items-center opacity-80">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 justify-items-center opacity-80">
                 {eliminados.map((p) => {
                   const votosGlobales = p.votes;
                   const porcentaje = totalGlobalVotes > 0
@@ -261,7 +282,7 @@ export default function VotePage() {
                   return (
                     <div
                       key={p.id}
-                      className="w-64 sm:w-72 md:w-80 aspect-[2/3] relative overflow-hidden rounded-2xl shadow-2xl grayscale"
+                      className="w-40 sm:w-40 md:w-44 aspect-[2/3] relative overflow-hidden rounded-2xl shadow-2xl grayscale"
                     >
                       <img
   src={p.image}
