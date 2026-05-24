@@ -54,7 +54,7 @@
     title_en: "MUSIC & LOVE: BEST ROMANTIC ORIGINAL SONG",
     description_es: "Vota por la mejor canción original romántica.",
     description_en: "Vote for the best romantic original song.",
-    winner: "/images/votaciones/3a.png",
+    winner: "/images/votaciones/3a.jpeg",
     participants: [
       { id: 1, name_es: "BE CONFIDENT - KHEMJIRA", name_en: "BE CONFIDENT - KHEMJIRA", image: "/images/votaciones/best-ost/1.be confident- khemjira.jpg", votes: 0 },
       { id: 2, name_es: "MOONLIGHT - ONLY YOU", name_en: "MOONLIGHT - ONLY YOU", image: "/images/votaciones/best-ost/2 .MOONLIGHT - ONLY YOU THE SERIES.jpg", votes: 16479 },
